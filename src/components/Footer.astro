@@ -1,4 +1,5 @@
 ---
+import DarkModeToggle from './DarkModeToggle.astro';
 import { SITE_NAME } from "../lib/constants";
 
 const footerLinks = [
@@ -55,10 +56,11 @@ const currentYear = new Date().getFullYear();
       </nav>
     </div>
 
-    <div class="border-t border-gray-200 dark:border-gray-800 mt-10 pt-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 dark:border-gray-800 mt-10 pt-8">
       <p class="text-sm text-gray-600 dark:text-gray-400">
         &copy; {currentYear} {SITE_NAME}
       </p>
+      <div class="ml-auto"><DarkModeToggle /></div>
     </div>
   </div>
 </footer>

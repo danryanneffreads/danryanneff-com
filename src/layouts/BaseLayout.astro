@@ -3,8 +3,6 @@ import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION, OG_IMAGE } from '../lib/const
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DarkModeToggle from '../components/DarkModeToggle.astro';
-import AccessibilityToolbar from '../components/AccessibilityToolbar.astro';
 
 interface Props {
   title?: string;
@@ -62,22 +60,25 @@ const canonicalURL = new URL(Astro.url.pathname, SITE_URL);
 
     <!-- Restore saved display preferences before the page becomes visible. -->
     <script is:inline>
+      const root = document.documentElement;
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
       try {
+        const theme = localStorage.getItem('darkMode');
+        if (theme !== null) dark = theme === 'true';
         const saved = JSON.parse(localStorage.getItem('drn-a11y-v2') || '{}');
-        if ([1, 2, 3, 4].includes(saved.sizeIndex)) {
-          document.documentElement.dataset.drnTextScale = String(saved.sizeIndex);
-        }
+        const legacySizes = [100, 125, 150, 175, 200];
+        const size = saved.percent ?? legacySizes[saved.sizeIndex];
+        if ([87.5, 100, 112.5, 125, 137.5, 150, 175, 200].includes(size)) root.style.fontSize = size + '%';
         if (saved.highContrast === true) {
           document.documentElement.classList.add('drn-high-contrast');
         }
       } catch {
         // Browsers that block storage still get working accessibility controls.
       }
+      root.classList.toggle('dark', dark);
     </script>
   </head>
   <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors">
-    <DarkModeToggle />
-    <AccessibilityToolbar />
     <Header />
     <main class="min-h-screen">
       <slot />

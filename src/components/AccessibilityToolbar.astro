@@ -1,235 +1,123 @@
----
-// Floating display controls. No dependencies and no changes to the existing theme toggle.
----
-
-<div id="drn-accessibility-toolbar" role="group" aria-label="Accessibility display options">
-  <button
-    id="drn-contrast-button"
-    class="drn-toolbar-button"
-    type="button"
-    aria-label="Turn on high contrast"
-    aria-pressed="false"
-    title="High contrast"
-  >
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="23" height="23">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
-      <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
-    </svg>
-  </button>
-  <button
-    id="drn-text-button"
-    class="drn-toolbar-button"
-    type="button"
-    aria-label="Increase text size; currently 100 percent"
-    title="Increase text size"
-  >
-    <span class="drn-text-icon" aria-hidden="true">A<sup>+</sup></span>
-  </button>
-  <span id="drn-accessibility-status" class="drn-visually-hidden" aria-live="polite" aria-atomic="true"></span>
-</div>
-
+<details id="display-settings">
+  <summary class="drn-display-button" aria-label="Display settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="9" cy="7" r="2.3" class="display-knob"/><circle cx="15" cy="17" r="2.3" class="display-knob"/></svg>
+    <span class="hidden sm:inline">Display</span><span aria-hidden="true">⌄</span>
+  </summary>
+  <div class="display-panel">
+    <strong id="size-label">Text size</strong>
+    <div role="group" aria-labelledby="size-label" class="size-row">
+      <button type="button" id="size-down" aria-label="Make text smaller">A−</button>
+      <button type="button" id="size-reset" aria-label="Reset text size">Reset</button>
+      <button type="button" id="size-up" aria-label="Make text larger">A+</button>
+    </div>
+    <label><input type="checkbox" id="contrast-setting"/> High contrast</label>
+    <span class="sr-only" id="size-status" aria-live="polite"></span>
+  </div>
+</details>
 <style is:global>
-  /* Fixed pixel dimensions keep the toolbar usable while the site's rem-based text scales. */
-  #drn-accessibility-toolbar {
-    position: fixed;
-    top: 50%;
-    right: 0;
-    transform: translateY(-50%);
-    z-index: 60;
-    width: 51px;
-    padding: 4px 4px 4px 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    border: 1px solid #777;
-    border-right: 0;
-    border-radius: 9px 0 0 9px;
-    background: #fff;
-    color: #151515;
-    box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+  :root { --control-bg: white; --control-edge: #a3acb6; }
+  :root.dark { --control-bg: #111827; --control-edge: #778394; }
+  .drn-display-button, .size-row button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-width: 44px; min-height: 44px; padding: .35rem .5rem; color: inherit;
+    background: var(--control-bg); border: 1px solid var(--control-edge); border-radius: .65rem;
+    font-size: .875rem; font-weight: 650; cursor: pointer;
   }
-  #drn-accessibility-toolbar .drn-toolbar-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 41px;
-    height: 44px;
-    flex: none;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    background: #fff;
-    color: #151515;
-    cursor: pointer;
-  }
-  #drn-accessibility-toolbar .drn-toolbar-button:hover {
-    background: #e5e7eb;
-    border-color: #444;
-  }
-  #drn-accessibility-toolbar .drn-toolbar-button[aria-pressed="true"] {
-    background: #151515;
-    color: #fff;
-    border-color: #151515;
-  }
-  #drn-accessibility-toolbar .drn-toolbar-button:focus-visible {
-    outline: 3px solid #1d4ed8;
-    outline-offset: 2px;
-  }
-  #drn-accessibility-toolbar .drn-text-icon {
-    font: 700 24px/1 Arial, sans-serif;
-    letter-spacing: -1px;
-  }
-  #drn-accessibility-toolbar .drn-text-icon sup {
-    position: relative;
-    top: -3px;
-    font: 700 15px/1 Arial, sans-serif;
-  }
-  #drn-accessibility-toolbar .drn-visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  /* Tailwind's text-size utilities use rem, so changing the root size scales the text. */
-  html[data-drn-text-scale="1"] { font-size: 125% !important; }
-  html[data-drn-text-scale="2"] { font-size: 150% !important; }
-  html[data-drn-text-scale="3"] { font-size: 175% !important; }
-  html[data-drn-text-scale="4"] { font-size: 200% !important; }
-
-  /* Contrast mode is independent of the existing light/dark preference. */
-  html.drn-high-contrast { color-scheme: light; }
-  html.drn-high-contrast body { background: #fff !important; color: #000 !important; }
+  .drn-display-button svg { width: 1.15rem; height: 1.15rem; }
+  .drn-display-button::-webkit-details-marker { display: none; }
+  .display-knob { fill: var(--control-bg); }
+  .display-panel { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 2;
+    width: min(15.75rem, 100%); max-height: 60vh; overflow: auto; padding: 1rem;
+    background: var(--control-bg); border: 1px solid var(--control-edge); border-radius: .85rem;
+    box-shadow: 0 8px 24px #0002; font-size: .875rem; }
+  .size-row { display: flex; gap: .4rem; margin-block: .5rem; }
+  .size-row button { flex: 1; min-width: 0; }
+  .size-row button:disabled { opacity: .5; }
+  .display-panel label { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+  .display-panel input { width: 1.2rem; height: 1.2rem; }
+  @media screen {
+  html.drn-high-contrast { --control-bg: var(--paper); --control-edge: var(--ink); }
+  html.drn-high-contrast { color-scheme: light; --paper: white; --ink: black; --link: #003080; }
+  html.dark.drn-high-contrast { color-scheme: dark; --paper: black; --ink: white; --link: #8feaff; }
+  html.drn-high-contrast body { background: var(--paper) !important; color: var(--ink) !important; }
   html.drn-high-contrast body :is(header, nav, main, footer, section, article, aside, form, blockquote) {
-    background-color: #fff !important;
+    background-color: var(--paper) !important;
     background-image: none !important;
-    color: #000 !important;
+    color: var(--ink) !important;
   }
   html.drn-high-contrast body [class*="bg-"] {
-    background-color: #fff !important;
+    background-color: var(--paper) !important;
     background-image: none !important;
   }
   html.drn-high-contrast body :is(h1, h2, h3, h4, h5, h6, p, li, span, small, strong, em, label, figcaption, dt, dd) {
-    color: #000 !important;
+    color: var(--ink) !important;
     text-shadow: none !important;
   }
   html.drn-high-contrast body :is(a, a:visited) {
-    color: #000 !important;
+    color: var(--link) !important;
     text-decoration: underline !important;
     text-decoration-thickness: 2px !important;
   }
   html.drn-high-contrast body :is(button, input, select, textarea) {
-    color: #000 !important;
-    background-color: #fff !important;
-    border-color: #000 !important;
+    color: var(--ink) !important;
+    background-color: var(--paper) !important;
+    border-color: var(--ink) !important;
   }
   html.drn-high-contrast body :is(header, nav, main, footer, section, article, aside, div, a, button, input, select, textarea) {
-    border-color: #000 !important;
+    border-color: var(--ink) !important;
     box-shadow: none !important;
   }
   html.drn-high-contrast body a[class*="bg-"] {
-    outline: 2px solid #000;
+    outline: 2px solid var(--ink);
     outline-offset: 0;
   }
-  html.drn-high-contrast body :is(a, button, input, select, textarea):focus-visible {
-    outline: 3px solid #000 !important;
+  html.drn-high-contrast body :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid var(--ink) !important;
     outline-offset: 3px !important;
   }
   html.drn-high-contrast body .blur-3xl { display: none !important; }
 
-  /* Preserve clear button states inside the toolbar even when contrast overrides are active. */
-  html.drn-high-contrast #drn-accessibility-toolbar {
-    background: #fff !important;
-    color: #000 !important;
-    border: 2px solid #000 !important;
-    border-right: 0 !important;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 22%) !important;
   }
-  html.drn-high-contrast #drn-accessibility-toolbar .drn-toolbar-button[aria-pressed="true"] {
-    background: #000 !important;
-    color: #fff !important;
-    border-color: #000 !important;
-  }
-  html.drn-high-contrast #drn-accessibility-toolbar .drn-toolbar-button:focus-visible {
-    outline-color: #000 !important;
-  }
+  @media print { #display-settings, [data-theme-switch] { display: none; } }
 </style>
-
 <script>
-  const storageKey = 'drn-a11y-v2';
-  const percentages = [100, 125, 150, 175, 200];
-
-  function readPreferences() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-      return {
-        highContrast: saved.highContrast === true,
-        sizeIndex: [0, 1, 2, 3, 4].includes(saved.sizeIndex) ? saved.sizeIndex : 0,
-      };
-    } catch {
-      return { highContrast: false, sizeIndex: 0 };
-    }
+  const menu = document.querySelector<HTMLDetailsElement>('#display-settings')!;
+  const root = document.documentElement;
+  const smaller = menu.querySelector<HTMLButtonElement>('#size-down')!;
+  const larger = menu.querySelector<HTMLButtonElement>('#size-up')!;
+  const contrast = menu.querySelector<HTMLInputElement>('#contrast-setting')!;
+  const sizes = [87.5, 100, 112.5, 125, 137.5, 150, 175, 200];
+  let size = parseFloat(root.style.fontSize) || 100;
+  contrast.checked = root.classList.contains('drn-high-contrast');
+  function save() {
+    try { localStorage.setItem('drn-a11y-v2', JSON.stringify({ percent: size, highContrast: contrast.checked })); } catch {}
   }
-
-  function setupAccessibilityToolbar() {
-    const toolbar = document.getElementById('drn-accessibility-toolbar');
-    if (!toolbar || toolbar.dataset.initialized === 'true') return;
-
-    const contrast = toolbar.querySelector<HTMLButtonElement>('#drn-contrast-button');
-    const text = toolbar.querySelector<HTMLButtonElement>('#drn-text-button');
-    const status = toolbar.querySelector<HTMLElement>('#drn-accessibility-status');
-    if (!contrast || !text || !status) return;
-    toolbar.dataset.initialized = 'true';
-
-    const prefs = readPreferences();
-
-    function update() {
-      const root = document.documentElement;
-      root.classList.toggle('drn-high-contrast', prefs.highContrast);
-      root.dataset.drnTextScale = String(prefs.sizeIndex);
-
-      contrast.setAttribute('aria-pressed', String(prefs.highContrast));
-      const contrastLabel = prefs.highContrast ? 'Turn off high contrast' : 'Turn on high contrast';
-      contrast.setAttribute('aria-label', contrastLabel);
-      contrast.title = contrastLabel;
-
-      const current = percentages[prefs.sizeIndex];
-      const textLabel = prefs.sizeIndex === percentages.length - 1
-        ? 'Reset text size to 100 percent'
-        : `Increase text size; currently ${current} percent`;
-      text.setAttribute('aria-label', textLabel);
-      text.title = `${textLabel.replace('percent', '%')}`;
-    }
-
-    function save() {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(prefs));
-      } catch {
-        // Storage may be blocked; the controls still work for this page.
-      }
-    }
-
-    contrast.addEventListener('click', () => {
-      prefs.highContrast = !prefs.highContrast;
-      update();
-      save();
-      status.textContent = prefs.highContrast ? 'High contrast on' : 'High contrast off';
-    });
-    text.addEventListener('click', () => {
-      prefs.sizeIndex = (prefs.sizeIndex + 1) % percentages.length;
-      update();
-      save();
-      status.textContent = `Text size ${percentages[prefs.sizeIndex]} percent`;
-    });
-
-    update();
+  function updateButtons() {
+    smaller.disabled = size === sizes[0];
+    larger.disabled = size === sizes[sizes.length - 1];
   }
-
-  setupAccessibilityToolbar();
-  document.addEventListener('astro:page-load', setupAccessibilityToolbar);
+  function setSize(next: number) {
+    size = next;
+    root.style.fontSize = size + '%';
+    updateButtons();
+    menu.querySelector('#size-status')!.textContent = 'Text size ' + size + ' percent';
+    save();
+  }
+  smaller.addEventListener('click', () => setSize(sizes[sizes.indexOf(size) - 1]));
+  larger.addEventListener('click', () => setSize(sizes[sizes.indexOf(size) + 1]));
+  menu.querySelector('#size-reset')!.addEventListener('click', () => setSize(100));
+  contrast.addEventListener('change', () => {
+    root.classList.toggle('drn-high-contrast', contrast.checked);
+    save();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+    }
+  });
+  updateButtons();
 </script>
