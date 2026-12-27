@@ -6,7 +6,7 @@ const pageTitle = `Daily Money Management | ${SITE_NAME}`;
 const pageDescription =
   "Daily money management in Madison, Wisconsin, for older adults, families, and others seeking dependable help with bills, paperwork, budgeting, and financial organization.";
 
-const emailAddress = "danryanneff@gmail.com";
+const emailAddress = "dan@dancan.help";
 const emailHref = `mailto:${emailAddress}?subject=${encodeURIComponent("Daily Money Management Inquiry")}`;
 const aadmmStandardsUrl = "https://secure.aadmm.com/bylaws-and-policies/";
 
@@ -46,12 +46,12 @@ const services = [
   ogDescription={pageDescription}
   ogImage={OG_IMAGE}
 >
+  <aside class="shell callout my-6 prose-flow">
+    <p>My daily money management practice now has its own website, <strong>DanCan.Help</strong>. Visit for the most current service information and ways to get started.</p>
+    <a class="button" href="https://dancan.help/money-management/">Daily money management at DanCan.Help ↗</a>
+  </aside>
   <!-- Clear introduction and a direct way to inquire. -->
   <section class="relative overflow-hidden border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900" aria-labelledby="dmm-heading">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl dark:bg-blue-900/20"></div>
-      <div class="absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-indigo-100/60 blur-3xl dark:bg-indigo-900/20"></div>
-    </div>
     <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.65fr)] lg:gap-16 lg:px-8 lg:py-24">
       <div class="max-w-3xl">
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-400">
@@ -208,3 +208,4 @@ const services = [
     </div>
   </section>
 </BaseLayout>
+

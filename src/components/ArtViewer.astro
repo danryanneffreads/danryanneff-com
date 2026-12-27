@@ -1,0 +1,66 @@
+<dialog id="art-viewer" aria-labelledby="art-viewer-title">
+  <div class="viewer-inner">
+    <div class="viewer-head">
+      <h2 id="art-viewer-title" aria-live="polite"></h2>
+      <button class="viewer-close" type="button" data-view-close aria-label="Close artwork viewer" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer-image"><img alt="" id="art-viewer-image"/></div>
+    <div class="viewer-controls" data-view-controls hidden>
+      <button type="button" data-view-prev aria-label="Previous artwork">← Previous</button>
+      <span data-view-count aria-live="polite"></span>
+      <button type="button" data-view-next aria-label="Next artwork">Next →</button>
+    </div>
+  </div>
+</dialog>
+<style>
+  dialog { position: fixed; inset: 0; margin: auto; max-width: none; max-height: none; width: 100%; height: 100%; background: #101b17; color: #f7f2e5; padding: 0; border: 0; }
+  dialog::backdrop { background: #101b17eb; }
+  .viewer-inner { display: grid; min-height: 100%; min-height: 100dvh; grid-template-rows: auto minmax(0,1fr) auto; gap: .8rem; padding: clamp(.85rem, 3vw, 2rem); }
+  .viewer-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+  .viewer-head h2 { font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); color: inherit; letter-spacing: -.025em; }
+  .viewer-image { display: grid; place-items: center; min-height: 0; }
+  .viewer-image img { display:block; max-width:100%; max-height: min(76vh, calc(100dvh - 10rem)); object-fit: contain; width: auto; height: auto; }
+  .viewer-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap: .5rem 1.2rem; }
+  .viewer-controls[hidden] { display:none; }
+  button { color: #f7f2e5; background: #263a30; border: 1px solid #a5b4a8; border-radius: 3px; padding: .65rem 1rem; font-weight: 600; min-height:44px; cursor: pointer; }
+  button:hover { background:#415c49; }
+  button:focus-visible { outline: 3px solid #ffc38d; outline-offset: 3px; }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#art-viewer');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-art-title]'));
+  const works = Array.from(new Map(links.map(a => [a.href, {href:a.href, title:a.dataset.artTitle || '', alt:a.dataset.artAlt || ''}])).values());
+  if (dialog && 'showModal' in dialog && works.length) {
+    const img = dialog.querySelector<HTMLImageElement>('#art-viewer-image')!;
+    const title = dialog.querySelector<HTMLElement>('#art-viewer-title')!;
+    const count = dialog.querySelector<HTMLElement>('[data-view-count]')!;
+    const controls = dialog.querySelector<HTMLElement>('[data-view-controls]')!;
+    const close = dialog.querySelector<HTMLButtonElement>('[data-view-close]')!;
+    let index = 0;
+    let opener: HTMLElement | null = null;
+    let previousOverflow = '';
+    function show(i: number) {
+      index = (i + works.length) % works.length;
+      const work = works[index];
+      img.src = work.href; img.alt = work.alt; title.textContent = work.title;
+      count.textContent = `${index + 1} of ${works.length}`;
+    }
+    controls.hidden = works.length <= 1;
+    links.forEach(a => a.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = a;
+      show(works.findIndex(w => w.href === a.href));
+      previousOverflow = document.body.style.overflow;
+      dialog.showModal(); document.body.style.overflow = 'hidden'; close.focus();
+    }));
+    close.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-view-prev]')?.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-view-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', e => {
+      if (works.length > 1 && e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      if (works.length > 1 && e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+    dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; opener?.focus(); });
+  }
+</script>

@@ -15,8 +15,8 @@
   </div>
 </details>
 <style is:global>
-  :root { --control-bg: white; --control-edge: #a3acb6; }
-  :root.dark { --control-bg: #111827; --control-edge: #778394; }
+  :root { --control-bg: var(--surface); --control-edge: #8b9a8d; }
+  :root.dark { --control-bg: var(--surface); --control-edge: #a0b2a5; }
   .drn-display-button, .size-row button {
     display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
     min-width: 44px; min-height: 44px; padding: .35rem .5rem; color: inherit;
@@ -121,3 +121,4 @@
   });
   updateButtons();
 </script>
+

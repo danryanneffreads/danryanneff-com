@@ -2,9 +2,9 @@ export const SITE_NAME = 'DanRyanNeff.com';
 export const SITE_URL = 'https://danryanneff.com';
 
 export const DEFAULT_DESCRIPTION =
-  'Good judgment, clear thinking, digital fluency, and practical support for people working through real situations.';
+  'Dan Ryan Neff — art, digital projects, creative experiments, and practical work, in Madison, Wisconsin.';
 
-export const OG_IMAGE = 'https://danryanneff.com/images/og-preview.png';
+export const OG_IMAGE = 'https://danryanneff.com/images/orange-loops.webp';
 
 export const navigation = [
   { label: 'About', href: '/about/' },
@@ -14,7 +14,7 @@ export const navigation = [
 
 export const footerLinks = [
   { label: 'About', href: '/about/' },
-  { label: 'Work With Me', href: '/work-with-me/' },
+  { label: 'DanCan.Help', href: 'https://dancan.help/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Privacy Policy', href: '/privacy-policy/' },
@@ -36,7 +36,7 @@ export const seoMetadata = {
   },
   '/projects/': {
     title: 'Projects - DanRyanNeff.com',
-    description: 'Digital projects by Dan Ryan Neff, including Mandalafy, LandingBio, Systems Atlas, and ImagineThis.Site.',
+    description: 'Artwork and digital projects by Dan Ryan Neff, including Mandalafy, LandingBio, and ImagineThis.Site.',
   },
   '/contact/': {
     title: 'Contact - DanRyanNeff.com',

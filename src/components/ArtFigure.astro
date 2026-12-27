@@ -1,0 +1,14 @@
+---
+import type { Artwork } from '../lib/artwork';
+interface Props { work: Artwork; eager?: boolean; reveal?: boolean; class?: string; }
+const { work, eager = false, reveal = false, class: extraClass = '' } = Astro.props;
+---
+<figure class:list={['art-figure', extraClass]} data-reveal={reveal ? '' : undefined}>
+  <a class="art-link" href={work.image} data-art-title={work.title} data-art-alt={work.alt} aria-label={`View ${work.title} larger`}>
+    <img class="artwork-image" src={work.image} width={work.width} height={work.height} alt={work.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+  </a>
+  <figcaption class="art-caption"><strong>{work.title}</strong><a class="view-link" href={work.image} data-art-title={work.title} data-art-alt={work.alt} aria-label={`View ${work.title} larger`}>View larger <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<style>
+  .view-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; text-decoration: underline; }
+</style>
