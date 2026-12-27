@@ -1,0 +1,186 @@
+---
+// A Line Learns Color — copy to src/components/LineLearnsColor.astro.
+// Import LineLearnsColor and place <LineLearnsColor /> between sections.
+// Independent custom element; use multiple instances if needed.
+---
+<line-learns-color-divider class="line-learns-color">
+  <button class="klee-divider" type="button" aria-label="Release the colors into the divider"><canvas aria-hidden="true"></canvas></button>
+  <span class="sr-only" aria-live="polite"></span>
+</line-learns-color-divider>
+<style>
+.line-learns-color{display:block;width:100%;line-height:0;padding:6px 0}
+.line-learns-color .klee-divider{display:block;width:100%;height:112px;background:transparent;border:0;padding:0;border-radius:3px;touch-action:manipulation;cursor:pointer}
+.line-learns-color canvas{display:block;width:100%;height:100%}
+.line-learns-color button:focus-visible{outline:2px solid var(--ring,#a48b56);outline-offset:3px}
+@media(max-width:440px){.line-learns-color .klee-divider{height:94px}}
+
+.line-learns-color .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;clip-path:inset(50%)}
+</style>
+<script is:inline>
+(()=>{
+if(customElements.get('line-learns-color-divider'))return;
+function init(root){
+const button=root.querySelector('button'),canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),live=root.querySelector('[aria-live]');
+if(!ctx)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),dark=matchMedia('(prefers-color-scheme: dark)');
+let w=0,h=0,scale=1,scene=null,stage=0,cycle=0,raf=0,transition=null;
+const palettes=[
+ ['#bb7257','#417c77','#d5aa56','#a9b4a0','#6e5057','#214d68','#c78374','#d9c390','#797747','#a74e3d','#8aa19b','#624b47','#c99448','#486d58','#b8a785','#595b78'],
+ ['#bd7560','#827b9b','#d9bc78','#3b696c','#7a4242','#93aa9a','#c99878','#48587c','#c5a5a6','#7d825a','#e5ce9e','#52634f','#b9955a','#587f90','#aa6e4a','#614c54']
+];
+const diskColors=['#e9cb4e','#d8754e','#83aa96','#e19a37','#a2ad66','#c9604d','#e6d3a0','#709daa','#bd8893','#d6aa45','#8fa873','#c7af91'];
+const fract=x=>x-Math.floor(x);
+const rnd=n=>fract(Math.sin(n*127.1+311.7)*43758.5453);
+const mix=(a,b,t)=>a+(b-a)*t;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t*t*(3-2*t);
+function paperCanvas(width,height,d=2){
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(width*d));c.height=Math.max(1,Math.round(height*d));const a=c.getContext('2d');a.setTransform(d,0,0,d,0,0);return {c,a,d,width,height};
+}
+function roughPoly(g,points,color,seed,amount=.63){
+ g.beginPath();g.moveTo(...points[0]);
+ for(let i=0;i<points.length;i++){
+  const A=points[i],B=points[(i+1)%points.length],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)||1,n=Math.max(1,Math.round(len/5));
+  for(let j=1;j<=n;j++){const t=j/n,jitter=(rnd(seed+i*41+j*2.17)-.5)*2*amount*Math.sin(t*Math.PI);g.lineTo(A[0]+dx*t-dy/len*jitter,A[1]+dy*t+dx/len*jitter)}
+ }
+ g.closePath();g.fillStyle=color;g.fill();
+}
+function grain(c,seed,intensity=1){
+ const a=c.getContext('2d');a.save();a.setTransform(1,0,0,1,0,0);const im=a.getImageData(0,0,c.width,c.height),pix=im.data,W=c.width;
+ for(let i=0;i<pix.length;i+=4){
+  if(pix[i+3]<3)continue;
+  const p=i/4,x=p%W,y=Math.floor(p/W);
+  const gran=rnd(p+seed*613),cloud=Math.sin(x*.037+Math.sin(y*.068+seed)*2.2)*Math.cos(y*.049+x*.007+seed),paper=Math.sin(x*.73+y*.62)*Math.sin(y*.85-x*.39);
+  const mottling=Math.sin(x*.089+y*.037+seed)*Math.sin(y*.12-x*.071);
+  const v=(gran-.5)*18*intensity+cloud*10*intensity+mottling*5.5+paper*2.7-(gran<.022?26*intensity:0);
+  pix[i]=clamp(pix[i]+v+(gran>.965?7:0),0,255);pix[i+1]=clamp(pix[i+1]+v,0,255);pix[i+2]=clamp(pix[i+2]+v*.94,0,255);
+ }
+ a.putImageData(im,0,0);a.restore();
+}
+function circleSprite(r,col,seed,mark=true){
+ const p=paperCanvas(r*2+4,r*2+4,2),g=p.a,x=r+2,y=r+2;
+ g.beginPath();
+ for(let a=0;a<=96;a++){const ang=a/96*Math.PI*2,rr=r*(1+.021*Math.sin(5*ang+seed)+.013*Math.cos(13*ang+seed)+.013*(rnd(a+seed*17)-.5));const px=x+Math.cos(ang)*rr,py=y+Math.sin(ang)*rr;if(!a)g.moveTo(px,py);else g.lineTo(px,py)}
+ g.closePath();g.fillStyle=col;g.fill();g.save();g.clip();
+ const wash=g.createRadialGradient(x-r*.55,y-r*.45,1,x-r*.15,y-r*.1,r*1.55);wash.addColorStop(0,'rgba(255,244,204,.30)');wash.addColorStop(.48,'rgba(253,230,186,0)');wash.addColorStop(1,'rgba(78,39,30,.22)');g.fillStyle=wash;g.fillRect(0,0,p.width,p.height);
+ // Exposed watercolor paper and tiny blooms of collected pigment.
+ for(let i=0;i<34;i++){const a=rnd(i*3+seed*12)*Math.PI*2,d=r*Math.sqrt(rnd(i*7+seed));g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,.65+rnd(seed+i*3)*1.9,0,Math.PI*2);g.fillStyle=i%3===0?'rgba(78,47,33,.07)':'rgba(255,244,207,.11)';g.fill()}
+ if(mark){g.beginPath();g.arc(x-r*.16,y-r*.1,r*.75,Math.PI*1.08,Math.PI*1.62);g.lineWidth=.55;g.strokeStyle='rgba(247,224,182,.26)';g.stroke()}
+ g.restore();grain(p.c,seed,.95);return p;
+}
+function paintDisk(d,x,y,ang=0,alpha=1){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=alpha;ctx.drawImage(d.sprite.c,-d.r-2,-d.r-2,d.r*2+4,d.r*2+4);ctx.restore()}
+function build(){
+ const start=49,end=w-9,top=12,bottom=h-15,th=bottom-top,span=end-start;
+ const layer=paperCanvas(w,h,scale),g=layer.a,pal=palettes[cycle%palettes.length],count=Math.max(3,Math.min(10,Math.round(span/68)));
+ const bounds=[start];for(let i=1;i<count;i++)bounds.push(start+span*i/count+(rnd(i+cycle*71)-.5)*Math.min(15,span/count*.31));bounds.push(end);
+ const tops=bounds.map((x,i)=>[x,top+(i===0?1:Math.sin(i*2.2)*1.7)]),mids=bounds.map((x,i)=>[x+(i>0&&i<count?(rnd(i+13+cycle)*2-1)*Math.min(19,span/count*.40):0),mix(top,bottom,.40+rnd(i+14)*.18)]),bottoms=bounds.map((x,i)=>[x+(i>0&&i<count?(rnd(i+19)*2-1)*Math.min(12,span/count*.22):0),bottom+Math.sin(i*2.9)*1.35]);
+ // A single continuous watercolor frieze, woven from slanted color regions.
+ const backdrop=[[start,top+1],...tops.slice(1),...bottoms.slice().reverse()];
+ roughPoly(g,backdrop,'#b59e7e',42+cycle,.85);
+ const colorOrder=[0,1,2,4,5,7,9,10,12,13,15,3,6,8,11,2,5,0,9,1,14,4,12,6,13,10,15,8];
+ const colorsAt=i=>pal[colorOrder[((i+cycle*3)%colorOrder.length+colorOrder.length)%colorOrder.length]];
+ const disks=[];
+ for(let i=0;i<count;i++){
+  const a=tops[i],b=tops[i+1],c=mids[i+1],d=mids[i],e=bottoms[i],f=bottoms[i+1];
+  const mid=[mix(d[0],c[0],.45+rnd(i*11+6)*.22),mix(d[1],c[1],.35)];
+  const shift=(rnd(i*17+cycle*37)-.5)*th*.22;
+  roughPoly(g,[a,b,c,mid],colorsAt(i*3),i*37+3);
+  roughPoly(g,[a,mid,e,d],colorsAt(i*3+1),i*37+9);
+  roughPoly(g,[mid,c,f,e],colorsAt(i*3+2),i*37+11);
+  roughPoly(g,[a,b,mid],colorsAt(i*3+3),i*37+19);
+  // Thin pigment washes add depth without outlining every edge.
+  const x=mix(bounds[i],bounds[i+1],.30+rnd(i*3+11)*.36);
+  const y=top+th*(i%3===0?.30:i%3===1?.69:.48)+shift*.24;
+  const r=Math.min(th*.24,(bounds[i+1]-bounds[i])*.35,9+rnd(i*13+39)*11);
+  const r2=Math.min(r*.83,th*.14);
+  const x2=mix(bounds[i],bounds[i+1],i%2===0?.77:.23);
+  const y2=top+th*(i%2===0?.76:.25);
+  const theta=Math.atan2(y2-y,x2-x),nx=Math.sin(theta),ny=-Math.cos(theta);
+  const ribbon=[ [x+nx*r*.73,y+ny*r*.73],[x2+nx*r2*.63,y2+ny*r2*.63],[x2-nx*r2*.63,y2-ny*r2*.63],[x-nx*r*.73,y-ny*r*.73] ];
+  g.save();g.globalAlpha=.85;roughPoly(g,ribbon,colorsAt(i*5+9),i*57+58,.76);g.restore();
+  const col=diskColors[(i*5+cycle*2)%diskColors.length];disks.push({x,y,r,sprite:circleSprite(r,col,i+cycle*101+50),col});
+  if(i%3!==1 && Math.hypot(x2-x,y2-y)>r+r2+2){
+   const col2=diskColors[(i*5+3+cycle*3)%diskColors.length];disks.push({x:x2,y:y2,r:r2,sprite:circleSprite(r2,col2,i+cycle*113+55),col:col2});
+  }
+ }
+ // Watercolor granulation: irregular pigment and paper fiber are baked once.
+ grain(layer.c,cycle+91,1.12);
+ const cutIndex=Math.max(1,Math.min(count-1,Math.round(count*.60)));
+ const cut=bounds[cutIndex];
+ const seedLayer=paperCanvas(54,h,scale),s=seedLayer.a,z=h*.51;
+ roughPoly(s,[[5,z-17],[30,z-22],[45,z-10],[35,z+16],[9,z+20]],'#507e77',12,1);
+ roughPoly(s,[[5,z-17],[29,z-22],[20,z+2],[7,z+20]],'#ba7156',17,.75);
+ roughPoly(s,[[20,z+2],[45,z-10],[35,z+16],[9,z+20]],'#bea15c',25,.75);
+ grain(seedLayer.c,42,1);
+ const seedDisks=[{x:17,y:z-8,r:11,col:'#e2c66c'},{x:32,y:z+4,r:13,col:'#da8868'},{x:40,y:z-13,r:5.4,col:'#a4b1a2'}];
+ seedDisks.forEach((d,i)=>d.sprite=circleSprite(d.r,d.col,12+i,true));
+ return {layer,seedLayer,seedDisks,start,end,cut,disks:disks.sort((a,b)=>b.x-a.x)};
+}
+function ground(){
+ const y=h-13,col=document.documentElement.classList.contains('dark')?'rgba(187,165,121,.50)':'rgba(141,113,74,.48)';
+ ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-10,y-.9);ctx.strokeStyle=col;ctx.lineWidth=.7;ctx.stroke();
+ ctx.fillStyle=document.documentElement.classList.contains('dark')?'#c99867':'#ad7655';ctx.beginPath();ctx.arc(w-6,y-1,1.9,0,Math.PI*2);ctx.fill();
+ ctx.drawImage(scene.seedLayer.c,0,0,scene.seedLayer.width,h);scene.seedDisks.forEach(d=>paintDisk(d,d.x,d.y));
+}
+function render(now){
+ raf=0;ctx.clearRect(0,0,w,h);ground();let frontier=stage===0?scene.start:stage===1?scene.cut:scene.end;
+ let active=false;
+ if(transition){
+  let t=clamp((now-transition.start)/transition.duration,0,1);frontier=mix(transition.from,transition.to,ease(t));active=t<1;
+  if(transition.clear){
+    if(t>=1){transition=null;stage=0;cycle++;scene=build();button.setAttribute('aria-label','Release the colors into the divider');live.textContent='The color divider has returned to its initial design.'}
+  }
+ }
+ if(stage||transition){
+  ctx.save();ctx.beginPath();ctx.rect(scene.start-.8,0,Math.max(0,frontier-scene.start+.8),h);ctx.clip();ctx.drawImage(scene.layer.c,0,0,w,h);ctx.restore();
+  for(const d of scene.disks){
+   if(transition?.clear){if(d.x<frontier)paintDisk(d,d.x,d.y,0,clamp((frontier-d.x)/d.r,0,1));continue}
+   const limit=stage===1?scene.cut:scene.end;if(d.x+d.r*.25>limit)continue;
+   const m=transition?.moves.get(d);
+   if(m){
+    const t=clamp((now-m.start)/m.duration,0,1);if(t<=0){active=true;continue}
+    if(t<1){active=true;const q=ease(t),x=mix(39,d.x,q),y=mix(h*.51,d.y,q)+Math.sin(t*Math.PI)*2;
+      paintDisk(d,x,y,(x-d.x)/d.r);continue}
+   }
+   paintDisk(d,d.x,d.y);
+  }
+ }
+ if(transition&&!active&&!transition.clear)transition=null;
+ if(active)raf=requestAnimationFrame(render);
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ if(rect.width===w&&rect.height===h)return;
+ w=rect.width;h=rect.height;scale=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ if(raf)cancelAnimationFrame(raf);if(transition?.clear)stage=0;transition=null;scene=build();render(performance.now());
+}
+const activate=()=>{
+ if(!scene)return;const now=performance.now();
+ if(raf){cancelAnimationFrame(raf);raf=0}transition=null;
+ if(stage===2){
+  if(reduce.matches){stage=0;cycle++;scene=build();button.setAttribute('aria-label','Release the colors into the divider');live.textContent='The color divider has returned to its initial design.'}
+  else{transition={from:scene.end,to:scene.start,start:now,duration:680,clear:true,moves:new Map()}}
+ }else{
+  const from=stage===0?scene.start:scene.cut;stage++;const to=stage===1?scene.cut:scene.end;
+  if(!reduce.matches){const moves=new Map();let i=0;
+   for(const d of scene.disks){if(d.x+d.r*.25>to||d.x+d.r*.25<=from)continue;
+    const duration=clamp((d.x-39)/840+.42,.48,1.12)*1000;moves.set(d,{start:now+i*75,duration});i++}
+   transition={from,to,start:now,duration:1000,moves};
+  }
+  button.setAttribute('aria-label',stage===1?'Complete the colorful composition':'Return the divider to its original state');
+  live.textContent=stage===1?'A colorful painting has grown across the divider.':'The watercolor composition is complete.';
+ }
+ render(now);
+};
+const redraw=()=>{if(scene&&!raf)render(performance.now())};
+const ro=new ResizeObserver(resize);ro.observe(canvas);
+const mo=new MutationObserver(redraw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
+button.addEventListener('click',activate);dark.addEventListener('change',redraw);resize();
+return ()=>{ro.disconnect();mo.disconnect();dark.removeEventListener('change',redraw);button.removeEventListener('click',activate);if(raf)cancelAnimationFrame(raf);};
+}
+customElements.define('line-learns-color-divider',class extends HTMLElement{
+ connectedCallback(){requestAnimationFrame(()=>{if(this.isConnected&&!this.cleanup)this.cleanup=init(this);});}
+ disconnectedCallback(){if(this.cleanup){this.cleanup();this.cleanup=null;}}
+});
+})();
+</script>
