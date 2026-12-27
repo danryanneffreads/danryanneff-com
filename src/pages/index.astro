@@ -12,7 +12,10 @@ const projects = [
   <section class="shell home-intro" aria-labelledby="home-title">
     <div class="intro-copy">
       <div>
-        <p class="eyebrow">Hi, I'm Dan.</p>
+        <div class="intro-identity">
+          <img class="intro-portrait" src="/images/dan-ryan-neff.webp" alt="Dan Ryan Neff smiling outdoors" width="500" height="500" loading="eager" decoding="async"/>
+          <p class="eyebrow">Hi, I'm Dan.</p>
+        </div>
         <h1 id="home-title">Exploring ideas<br class="desktop-break"/> by building them.</h1>
       </div>
       <div class="intro-side">
@@ -70,6 +73,8 @@ const projects = [
   .intro-copy { display: flex; flex-wrap: wrap; gap: 1.6rem 3rem; align-items: flex-end; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
   .intro-copy > div:first-child { flex: 1.2 1 min(100%, 26rem); }
   .intro-side { flex: .8 1 min(100%, 21rem); padding-bottom: .13rem; }
+  .intro-identity { display: flex; align-items: center; gap: .85rem; }
+  .intro-portrait { display: block; flex: 0 0 auto; width: clamp(3.75rem, 5.7vw, 5rem); height: auto; border-radius: 50%; border: 1px solid var(--line); }
   h1 { margin-top: .7rem; font-size: clamp(3rem, 6vw, 6.05rem); line-height: 1.00; letter-spacing: -.053em; }
   .intro-side .action-row { margin-top: .7rem; }
   .section-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap: 1rem; margin-bottom: 1.75rem; }
