@@ -53,6 +53,10 @@ const canonicalURL = new URL(Astro.url.pathname, SITE_URL);
     <meta name="twitter:image" content={ogImage} />
 
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="apple-mobile-web-app-title" content="Dan Ryan Neff" />
     <!-- Restore saved display preferences before the page becomes visible. -->
     <script is:inline>
       const root = document.documentElement;

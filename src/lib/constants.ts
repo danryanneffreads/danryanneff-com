@@ -9,6 +9,8 @@ export const OG_IMAGE = 'https://danryanneff.com/images/orange-loops.webp';
 export const navigation = [
   { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Art', href: '/art/' },
+  { label: 'Notes', href: '/notes/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -16,6 +18,8 @@ export const footerLinks = [
   { label: 'About', href: '/about/' },
   { label: 'DanCan.Help', href: 'https://dancan.help/' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Art', href: '/art/' },
+  { label: 'Notes', href: '/notes/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Privacy Policy', href: '/privacy-policy/' },
 ];

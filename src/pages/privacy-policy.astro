@@ -1,105 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { seoMetadata } from '../lib/constants';
-
-const pageMetadata = seoMetadata['/privacy-policy/'];
 ---
-
-<BaseLayout title={pageMetadata.title} description={pageMetadata.description}>
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-      Privacy Policy
-    </h1>
-
-    <p class="text-gray-600 dark:text-gray-400 mb-12">
-      Last updated: June 2026
-    </p>
-
-    <div class="space-y-12">
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Who we are
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          DanRyanNeff.com is a personal website and portfolio operated by Dan Ryan Neff.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Cookies & Tracking
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400 mb-4">
-          We do not use advertising pixels or third-party analytics platforms to track your behavior across the web.
-        </p>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          This site is designed to be simple, readable, and respectful of your privacy.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Security & Infrastructure
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          This website uses Cloudflare and related infrastructure services to improve security, performance, and reliability. These services may use strictly necessary technical cookies or collect limited technical information required to protect and deliver the site.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Contact Forms & Email
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          If you contact me through a form, email, or scheduling tool, I will receive the information you choose to provide. That information is used only for communication and related follow-up.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Embedded Content
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          Some pages may contain links or embedded content from third-party websites. Those services operate under their own privacy policies and terms.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Data Sharing
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          I do not sell, rent, or trade personal information.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Questions
-        </h2>
-
-        <p class="text-gray-600 dark:text-gray-400">
-          If you have questions about this policy, please contact me at:
-        </p>
-
-        <p class="mt-4">
-          <a
-            href="mailto:danryanneff@gmail.com"
-            class="text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            danryanneff@gmail.com
-          </a>
-        </p>
-      </section>
-
+<BaseLayout title="Privacy policy | Dan Ryan Neff" description="Privacy information for DanRyanNeff.com.">
+  <section class="shell section">
+    <div class="reading">
+      <h1>Privacy policy.</h1>
+      <p class="text-sm" style="color:var(--muted)">Last updated: December 27, 2026</p>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>About this site</h2><p>DanRyanNeff.com is a personal website operated by Dan Ryan Neff.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Cookies and display preferences</h2><p>This site does not use advertising pixels or third-party analytics platforms to track your behavior across the web. Display settings, including color theme, text size, and high contrast, are saved locally in your browser so they can be restored on later visits.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Security and infrastructure</h2><p>This website uses Cloudflare and related infrastructure services to improve security, performance, and reliability. These services may use necessary technical cookies or collect limited technical information required to protect and deliver the site.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Contact and scheduling</h2><p>If you contact me by email, a form, or a scheduling tool, I receive the information you choose to provide and use it for communication and related follow-up.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Other websites</h2><p>Some pages link to other websites or may contain third-party content. Those sites and services operate under their own privacy policies and terms.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Data sharing</h2><p>I do not sell, rent, or trade personal information.</p></section>
+      <section class="rule mt-8 pt-6 prose-flow"><h2>Questions</h2><p>Contact me at <a class="text-link" href="mailto:danryanneff@gmail.com">danryanneff@gmail.com</a>.</p></section>
     </div>
   </section>
 </BaseLayout>

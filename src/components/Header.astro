@@ -1,11 +1,7 @@
 ---
 import AccessibilityToolbar from './AccessibilityToolbar.astro';
 import DarkModeToggle from './DarkModeToggle.astro';
-const navigation = [
-  { label: 'About', href: '/about/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Contact', href: '/contact/' },
-];
+import { navigation } from '../lib/constants';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <a href="#main" class="button skip-link">Skip to content</a>
@@ -13,17 +9,17 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   <nav class="shell head-inner" aria-label="Primary navigation">
     <a href="/" class="brand" aria-current={path === '/' ? 'page' : undefined}>Dan Ryan Neff<span aria-hidden="true">.</span></a>
     <div class="site-nav">
-      {navigation.map(({label,href}) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      {navigation.map(({label,href}) => <a href={href} aria-current={(path === href || (href === "/projects/" && ["/imaginethis-site/","/mandalafy/","/landingbio/"].includes(path))) ? 'page' : undefined}>{label}</a>)}
     </div>
     <div class="display-controls"><DarkModeToggle/><AccessibilityToolbar/></div>
   </nav>
 </header>
 <style>
   .site-head { border-bottom: 1px solid var(--line); background: var(--paper); }
-  .head-inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.3rem; padding-block: .72rem; }
+  .head-inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; padding-block: .72rem; }
   .brand { display: inline-block; color: var(--ink); font-family: var(--display); font-size: 1.65rem; font-weight: 500; letter-spacing: -.035em; text-decoration: none; line-height: 1.2; padding-block: .45rem; }
   .brand span { color: var(--accent); }
-  .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .95rem; margin-left: auto; }
+  .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(.45rem,1.25vw,.95rem); margin-left: auto; }
   .site-nav a { font-weight: 600; color: var(--ink); display: inline-flex; align-items:center; min-height: 44px; padding-inline: .2rem; }
   .site-nav a:hover, .site-nav a[aria-current=page] { text-decoration: underline; color: var(--accent); }
   .display-controls { display: flex; gap: .4rem; align-items: center; margin-left: auto; }

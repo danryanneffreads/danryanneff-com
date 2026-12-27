@@ -5,29 +5,31 @@ import { artwork } from '../lib/artwork';
 const emailAddress = 'danryanneff@gmail.com';
 const calUrl = 'https://cal.com/danryanneff/conversation';
 ---
-<BaseLayout title="Contact | Dan Ryan Neff" description="Get in touch with Dan Ryan Neff about creative projects, ideas, practical work, or a conversation.">
-  <section class="section shell split">
+<BaseLayout title="Contact | Dan Ryan Neff" description="Ways to connect with Dan Ryan Neff.">
+  <section class="page-lead shell split">
     <div class="prose-flow">
       <h1>Let's talk.</h1>
-      <p class="lede">Curious about something here? Have a project, a collaboration, or simply a reason to connect? I'd be glad to hear from you.</p>
-      <p>You don't need a finished plan or a formal proposal. A few sentences are enough to start a conversation.</p>
+      <p class="lede">If something on the site makes you think of something else, I'd be glad to hear about it. You don't need a formal proposal or a particular reason to get in touch.</p>
+      <p>Sometimes a conversation is enough to find out if there's something interesting to explore together.</p>
       <div class="contact-methods">
-        <div><h3>Email</h3><a class="text-link" href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
-        <div><h3>Meet</h3><a class="text-link" href={calUrl} target="_blank" rel="noopener noreferrer">Schedule a conversation ↗</a></div>
+        <div><h3>Write to me</h3><a class="text-link" href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
+        <div><h3>Have a conversation</h3><a class="text-link" href={calUrl} target="_blank" rel="noopener noreferrer">Find a time to meet ↗</a></div>
       </div>
     </div>
     <ArtFigure work={artwork.planets} eager class="wide-art"/>
   </section>
   <section class="section shell rule split">
     <div class="prose-flow">
-      <h2>Looking for professional help?</h2>
-      <p class="lede">For daily money management, administrative support, and other practical services, my business website is a better place to start.</p>
+      <h2>Looking for practical help?</h2>
+      <p class="lede">For daily money management and other professional services, you can find out more and contact me at DanCan.Help.</p>
       <a class="button" href="https://dancan.help/">Visit DanCan.Help ↗</a>
-      <p class="text-sm" style="color:var(--muted)">Please don't include account numbers, passwords, or other sensitive financial information in an ordinary email.</p>
+      <p class="text-sm" style="color:var(--muted)">Please don't send account numbers, passwords, or sensitive financial information by ordinary email.</p>
     </div>
     <div class="prose-flow">
-      <h3>Creative projects & ideas</h3><p>Explore the things I'm making and see if something sparks a thought of your own.</p>
-      <a class="text-link" href="/projects/">Explore projects →</a>
+      <h3>Some other places to find me</h3>
+      <a class="text-link" href="https://imaginethis.site/">ImagineThis.Site ↗</a>
+      <a class="text-link" href="https://mandalafy.com/">Mandalafy ↗</a>
+      <a class="text-link" href="https://landingbio.com/">LandingBio ↗</a>
     </div>
   </section>
 </BaseLayout>
@@ -35,4 +37,5 @@ const calUrl = 'https://cal.com/danryanneff/conversation';
   .contact-methods { display:grid; gap: 1rem; margin-top: 1.7rem; }
   .contact-methods > div { border-top: 1px solid var(--line); padding-top: .85rem; }
   .contact-methods h3 { font-size:1.25rem; }
+  .prose-flow > a.text-link {display:flex;width:fit-content;}
 </style>

@@ -3,46 +3,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArtFigure from '../components/ArtFigure.astro';
 import { artwork } from '../lib/artwork';
 const projects = [
-  { id: 'mandalafy', name: 'Mandalafy', category: 'Art & interactive creativity', description: 'A playful way to draw, explore color and symmetry, and watch your choices become a design of your own.', image: '/images/mandala-woven-sunlight-660.webp', alt: 'Golden mandala with intricate radial patterns', href: '/mandalafy/' },
-  { id: 'imaginethis-site', name: 'ImagineThis.Site', category: 'Websites & imagination', description: 'Concept websites, experiments, and ImagineThisStudio, an evolving collection of interactive artwork and living web ornaments.', image: '/images/DOT_artist_with_ideas.webp', alt: 'An artist surrounded by connected ideas', href: '/imaginethis-site/' },
-  { id: 'landingbio', name: 'LandingBio', category: 'Personal presence online', description: 'A simple, flexible way to introduce yourself online beyond a social profile or a stream of posts.', image: '/images/dot-compilation.webp', alt: 'Abstract composition of dots and interconnected forms', href: '/landingbio/' },
-  { id: 'systemsatlas', name: 'Systems Atlas', category: 'Systems thinking & AI', description: 'An exploration of complexity and the interconnected systems that shape our lives, developed through collaboration with AI.', image: '/images/blue-orange-dot-planets.webp', alt: 'Blue and gold circles connected by fine lines', href: 'https://systemsatlas.com/' },
+  { id: 'mandalafy', name: 'Mandalafy', category: 'Interactive art', description: 'What happens when we give someone a little structure but leave the creative choices to them? Mandalafy is a mandala maker that invites you to draw, play with color and symmetry, and make your own designs.', image: '/images/mandala-woven-sunlight-660.webp', alt: 'Golden mandala with intricate radial patterns', href: '/mandalafy/' },
+  { id: 'imaginethis-site', name: 'ImagineThis.Site', category: 'Websites & imagination', description: 'A place to make websites that illustrate ideas, rather than just describe them. It also has a studio for interactive artwork and small experiments in what a page can become.', image: '/images/DOT_artist_with_ideas.webp', alt: 'An artist surrounded by connected ideas', href: '/imaginethis-site/' },
+  { id: 'landingbio', name: 'LandingBio', category: 'Personal presence online', description: 'An exploration of a simple, personal home on the web: something that can introduce a person and their interests without depending on a social media profile.', image: '/images/dot-compilation.webp', alt: 'Abstract composition of dots and interconnected forms', href: '/landingbio/' },
+  { id: 'systemsatlas', name: 'Systems Atlas', category: 'Systems thinking & AI', description: 'An exploration of the systems that shape our lives, and the connections between them. I have been interested in how an ongoing body of work might grow more useful with each new thing added to it.', image: '/images/blue-orange-dot-planets.webp', alt: 'Blue and gold circles connected by fine lines', href: 'https://systemsatlas.com/' },
 ];
 ---
-<BaseLayout title="Projects & artwork | Dan Ryan Neff" description="Art, interactive experiments, and digital projects by Dan Ryan Neff.">
-  <section class="section shell split">
+<BaseLayout title="Projects | Dan Ryan Neff" description="Digital projects and interactive experiments by Dan Ryan Neff.">
+  <section class="page-lead shell split">
     <div class="prose-flow">
       <h1>Things I'm making.</h1>
-      <p class="lede">A collection of ideas made tangible: websites, tools, digital artwork, and little experiments that grow out of curiosity.</p>
-      <div class="action-row"><a class="text-link" href="#project-list">Digital projects ↓</a><a class="text-link" href="#artwork">Artwork ↓</a></div>
+      <p class="lede">These projects started as questions or interests and became things I could actually make. Some of them continue to evolve, and some are experiments in what might be possible.</p>
+      <p>I like the idea of having a body of work that grows, where what I've learned from one project can find its way into the next.</p>
+      <div class="action-row"><a class="text-link" href="#project-list">Explore projects ↓</a><a class="text-link" href="/art/">Explore artwork →</a></div>
     </div>
     <ArtFigure work={artwork.planets} eager class="wide-art"/>
   </section>
   <section id="project-list" class="section shell rule">
-    <h2>Digital projects</h2>
+    <h2>Digital projects.</h2>
     <div class="project-rows">
       {projects.map(p => <article id={p.id} class="project-row">
-        <a href={p.href} class="project-visual" aria-label={`Explore ${p.name}`} data-reveal><img src={p.image} alt={p.alt} loading="lazy" decoding="async"/></a>
+        <a href={p.href} class="project-visual" aria-label={`Explore ${p.name}`}><img src={p.image} alt={p.alt} loading="lazy" decoding="async" data-reveal/></a>
         <div class="prose-flow">
-          <p class="eyebrow">{p.category}</p><h3><a href={p.href}>{p.name}</a></h3>
+          <p class="eyebrow">{p.category}</p><h3>{p.name}</h3>
           <p class="lede">{p.description}</p><a class="text-link" href={p.href}>Explore {p.name} <span aria-hidden="true">→</span></a>
           {p.id === 'imaginethis-site' && <p><a class="text-link" href="https://imaginethis.site/studio/">Visit ImagineThisStudio ↗</a></p>}
         </div>
       </article>)}
     </div>
   </section>
-  <section id="artwork" class="section shell rule">
-    <div class="prose-flow measure mb-8"><h2>Visual explorations</h2><p class="lede">A few pieces from an ongoing collection of digital artwork. Select any image to take a closer look.</p></div>
-    <ArtFigure work={artwork.loops} reveal/>
-    <div class="gallery-grid gallery-doors">
-      <ArtFigure work={artwork.cosmic} reveal/>
-      <ArtFigure work={artwork.desert} reveal/>
-      <ArtFigure work={artwork.breath} reveal/>
+  <section id="artwork" class="feature-band">
+    <div class="shell split">
+      <div class="prose-flow">
+        <h2>Art is its own thing.</h2>
+        <p class="lede">Some of what I make doesn't belong to any of these projects. I've given it a space of its own.</p>
+        <a class="button" href="/art/">Explore the art space →</a>
+      </div>
+      <ArtFigure work={artwork.brilliant} reveal/>
     </div>
-    <ArtFigure work={artwork.circles} reveal/>
   </section>
-  <section class="shell section rule">
-    <h2>See something worth exploring together?</h2><p class="lede measure mt-3">Feedback, new ideas and conversations are always welcome.</p><a class="text-link mt-4" href="/contact/">Get in touch →</a>
+  <section class="shell section">
+    <h2>Ideas that are still taking shape.</h2><p class="lede measure mt-3">In the notebook, I'm sharing a few of the thoughts behind what I'm doing, without needing each one to become a project.</p><a class="text-link mt-4" href="/notes/">Read my notes →</a>
   </section>
 </BaseLayout>
 <style>
@@ -52,8 +53,6 @@ const projects = [
   .project-visual { flex: 0 1 min(100%, 20rem); background: #203d34; min-width: 0; }
   .project-visual img { width:100%; aspect-ratio: 4/3; object-fit: contain; }
   .project-row h3 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
-  .project-row h3 a { color: var(--ink); }
-  .project-row h3 a:hover { color: var(--accent); text-decoration: underline; }
   .project-row .prose-flow > * + * { margin-top: .6rem; }
-  .gallery-doors { margin-block: clamp(1.8rem, 4vw, 3rem); }
+  #artwork :global(.art-figure) {max-width:27rem;margin-inline:auto;}
 </style>

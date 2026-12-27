@@ -1,0 +1,42 @@
+---
+import { artwork } from '../lib/artwork';
+const works = [artwork.cosmic, artwork.desert, artwork.breath];
+---
+<figure class="doorway" data-doorways>
+  <button type="button" class="door-stage" data-door-advance aria-label="Change the doorway artwork" aria-describedby="door-help">
+    {works.map((work, i) => <img src={work.image} width={work.width} height={work.height} alt={work.alt} class:list={[i===0 && 'active']} aria-hidden={i === 0 ? undefined : 'true'} loading="lazy" decoding="async" data-door-image data-door-title={work.title}/>)}
+  </button>
+  <figcaption class="door-caption">
+    <div><strong data-door-caption aria-live="polite">{works[0].title}</strong><p id="door-help">Touch the artwork to discover another doorway.</p></div>
+    <button class="door-next" type="button" data-door-advance aria-label="Show the next doorway">Next <span aria-hidden="true">→</span></button>
+  </figcaption>
+</figure>
+<style>
+  .doorway { min-width:0; width:100%; }
+  .door-stage { display:grid; width:100%; aspect-ratio:1; background:#1b2e27; border:0; padding:0; position:relative; cursor:pointer; touch-action:manipulation; overflow:hidden; isolation:isolate; }
+  .door-stage img { width:100%; height:100%; object-fit:contain; grid-area:1/1; opacity:0; transition: opacity .8s ease; pointer-events:none; }
+  .door-stage img.active { opacity:1; z-index:1; }
+  .door-stage:hover img.active { filter:brightness(1.035); }
+  .door-caption { display:flex; justify-content:space-between; align-items:center; gap:.65rem 1rem; flex-wrap:wrap; padding-top:.75rem; }
+  .door-caption p { font-size:.82rem; color:var(--muted); }
+  .door-caption strong { font-weight:600; }
+  .door-next { min-height:44px; padding:.55rem .9rem; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-weight:650; cursor:pointer; display:inline-flex; align-items:center; gap:.5rem; }
+  .door-next:hover { border-color:var(--accent); color:var(--accent); }
+  @media(prefers-reduced-motion:reduce){.door-stage img {transition:none;}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-doorways]').forEach(root => {
+    const images = Array.from(root.querySelectorAll<HTMLImageElement>('[data-door-image]'));
+    const caption = root.querySelector<HTMLElement>('[data-door-caption]');
+    if (!caption || images.length < 2) return;
+    let index = 0;
+    root.querySelectorAll<HTMLButtonElement>('[data-door-advance]').forEach(button => button.addEventListener('click', () => {
+      index = (index + 1) % images.length;
+      images.forEach((image, i) => {
+        image.classList.toggle('active', i === index);
+        if (i === index) image.removeAttribute('aria-hidden'); else image.setAttribute('aria-hidden', 'true');
+      });
+      caption.textContent = images[index].dataset.doorTitle || '';
+    }));
+  });
+</script>

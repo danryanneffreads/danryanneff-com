@@ -1,48 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArtFigure from '../components/ArtFigure.astro';
+import Doorways from '../components/Doorways.astro';
 import { artwork } from '../lib/artwork';
 const projects = [
-  { title: 'Mandalafy', href: '/mandalafy/', image: '/images/mandala-woven-sunlight-660.webp', alt: 'Intricate golden and colorful geometric mandala', description: 'Play with symmetry, color and pattern. Make something of your own.' },
-  { title: 'ImagineThis.Site', href: '/imaginethis-site/', image: '/images/DOT_artist_with_ideas.webp', alt: 'An artist surrounded by a world of connected ideas', description: 'An idea laboratory for what websites can be, including ImagineThisStudio.' },
-  { title: 'LandingBio', href: '/landingbio/', image: '/images/dot-compilation.webp', alt: 'Colorful abstract composition of dots and connected forms', description: 'A more personal, intentional way to make a home for yourself on the web.' },
+  { title: 'Mandalafy', href: '/mandalafy/', image: '/images/mandala-woven-sunlight-660.webp', alt: 'Intricate gold and colorful geometric mandala', description: 'Draw something and let symmetry transform it into something else.' },
+  { title: 'ImagineThis.Site', href: '/imaginethis-site/', image: '/images/DOT_artist_with_ideas.webp', alt: 'An artist surrounded by a world of connected ideas', description: 'A place to try out ideas for websites, including small interactive works.' },
+  { title: 'LandingBio', href: '/landingbio/', image: '/images/dot-compilation.webp', alt: 'Colorful abstract composition of dots and connected forms', description: 'An exploration of how we introduce ourselves on the web.' },
 ];
 ---
-<BaseLayout title="Dan Ryan Neff — Exploring ideas by building them" description="Dan Ryan Neff's personal website: art, interactive work, digital projects, and life in Madison, Wisconsin." ogImage="https://danryanneff.com/images/orange-loops.webp">
+<BaseLayout title="Dan Ryan Neff — Exploring ideas by building them" description="A personal home for Dan Ryan Neff's art, ideas, interactive experiments, digital projects, and work in Madison, Wisconsin." ogImage="https://danryanneff.com/images/orange-loops.webp">
   <section class="shell home-intro" aria-labelledby="home-title">
     <div class="intro-copy">
       <div>
         <div class="intro-identity">
           <img class="intro-portrait" src="/images/dan-ryan-neff.webp" alt="Dan Ryan Neff smiling outdoors" width="500" height="500" loading="eager" decoding="async"/>
-          <p class="eyebrow">Hi, I'm Dan.</p>
+          <div><p class="eyebrow">Hi, I'm Dan.</p><p class="home-location">Madison, Wisconsin</p></div>
         </div>
         <h1 id="home-title">Exploring ideas<br class="desktop-break"/> by building them.</h1>
       </div>
       <div class="intro-side">
-        <p class="lede">I make art, build things for the web, and explore what technology makes possible. This is a personal space for the things I'm creating, learning, and curious about.</p>
-        <div class="action-row"><a class="text-link" href="/projects/">Explore projects <span aria-hidden="true">↗</span></a><a class="text-link" href="/about/">A little about me</a></div>
+        <p class="lede">I like taking an idea far enough that I can see what it might become. Sometimes that means building something useful. Sometimes it's making art or trying something out just because I'm curious.</p>
+        <p class="intro-small">This is where those things can live together.</p>
+        <div class="action-row"><a class="text-link" href="/about/">A little about me →</a><a class="text-link" href="/projects/">Things I'm making →</a></div>
       </div>
     </div>
     <ArtFigure work={artwork.loops} eager/>
+    <div class="art-entry short-rule"><p>Artwork, patterns and worlds that don't have to exist anywhere else.</p><a class="text-link" href="/art/">Explore the art space →</a></div>
   </section>
 
   <section id="projects" class="section shell rule" aria-labelledby="projects-title">
     <div class="section-head">
-      <div><h2 id="projects-title">Things I'm creating.</h2><p class="lede measure mt-3">Some are ongoing projects. Others are simply ways to explore an idea or make something interesting.</p></div>
-      <a class="text-link" href="/projects/">All projects <span aria-hidden="true">→</span></a>
+      <div><h2 id="projects-title">Things I'm making.</h2><p class="lede measure mt-3">I tend to learn more by making a version of an idea than by just thinking about it.</p></div>
+      <a class="text-link" href="/projects/">All projects →</a>
     </div>
     <div class="editorial-grid project-list">
-      {projects.map(p => <a class="project-preview" href={p.href} data-reveal><img src={p.image} alt={p.alt} loading="lazy" decoding="async"/><h3>{p.title} <span aria-hidden="true" class="project-arrow">↗</span></h3><p>{p.description}</p></a>)}
+      {projects.map(p => <a class="project-preview" href={p.href}><div class="project-image" data-reveal><img src={p.image} alt={p.alt} loading="lazy" decoding="async"/></div><h3>{p.title} <span aria-hidden="true" class="project-arrow">↗</span></h3><p>{p.description}</p></a>)}
     </div>
   </section>
 
-  <section class="shell rule section split" aria-labelledby="art-title">
-    <ArtFigure work={artwork.cosmic} reveal class="door-art"/>
-    <div class="prose-flow">
-      <p class="eyebrow">Visual explorations</p>
-      <h2 id="art-title">What if an image were a doorway?</h2>
-      <p class="lede">Patterns, impossible spaces, small discoveries. I enjoy making things that invite a closer look, including experiments that bring artwork and the web together.</p>
-      <a class="text-link" href="/projects/#artwork">More artwork <span aria-hidden="true">→</span></a>
+  <section class="feature-band" aria-labelledby="art-title">
+    <div class="shell split door-layout">
+      <div class="prose-flow">
+        <p class="eyebrow">An interactive piece</p>
+        <h2 id="art-title">What if an image were a doorway?</h2>
+        <p class="lede">I have a growing collection of artwork. I like the idea that on a website an image can be something you interact with, not just something you look at.</p>
+        <p>Here are three different doorways, using some of that artwork. There's nothing to solve. Just see what happens when you touch one.</p>
+        <a class="text-link" href="/art/#doorways">See the individual works →</a>
+      </div>
+      <Doorways/>
+    </div>
+  </section>
+
+  <section class="shell section" aria-labelledby="notes-title">
+    <div class="section-head">
+      <div><h2 id="notes-title">A few thoughts.</h2><p class="lede measure mt-3">A place for ideas I want to keep exploring, whether or not they become projects.</p></div>
+      <a class="text-link" href="/notes/">Open the notebook →</a>
+    </div>
+    <div class="notebook-list">
+      <a class="line-link" href="/notes/#ideas-into-things"><span>Taking an idea far enough to learn from it</span><span aria-hidden="true">↗</span></a>
+      <a class="line-link" href="/notes/#a-place-of-our-own"><span>A place of our own on the web</span><span aria-hidden="true">↗</span></a>
+      <a class="line-link" href="/notes/#little-things"><span>Little things that become part of other things</span><span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -50,37 +68,45 @@ const projects = [
     <div class="shell split working">
       <div class="prose-flow">
         <p class="eyebrow">My working life</p>
-        <h2>Making things more manageable.</h2>
-        <p class="lede">My professional life draws on years of working with people, systems and practical responsibilities. These days that includes executive assistance and daily money management.</p>
-        <a class="text-link" href="/about/#working-life">More about my background <span aria-hidden="true">→</span></a>
+        <h2>Making complicated things more manageable.</h2>
+        <p class="lede">I've spent much of my career organizing people, information and everyday responsibilities. These days that includes executive assistance and daily money management, alongside my creative work.</p>
+        <a class="text-link" href="/about/#working-life">More about my background →</a>
       </div>
       <aside class="callout prose-flow">
         <h3>DanCan.Help</h3>
-        <p>My professional services have their own home on the web. If you're looking for daily money management or practical assistance, that's the place to start.</p>
+        <p>I've made a separate home for my professional services. If you need practical help, that's the place to start.</p>
         <a class="button" href="https://dancan.help/">Visit DanCan.Help <span aria-hidden="true">↗</span></a>
-        <p><a class="text-link" href="/dmm/">About daily money management</a></p>
+        <p><a class="text-link" href="/dmm/">About daily money management →</a></p>
       </aside>
     </div>
   </section>
-  <section class="shell section rule connect">
-    <h2>Let's connect.</h2>
-    <p class="lede measure mt-3">Whether something here sparks a thought, you have an idea of your own, or you want to discuss working together, I'd be glad to hear from you.</p>
-    <a class="text-link mt-4" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+  <section class="shell section rule connect" aria-labelledby="connect-heading">
+    <h2 id="connect-heading">Let's connect.</h2>
+    <p class="lede measure mt-3">If something here sparks a thought, or you're working on something you think I'd find interesting, feel free to reach out.</p>
+    <a class="text-link mt-4" href="/contact/">Get in touch →</a>
   </section>
 </BaseLayout>
 <style>
-  .home-intro { padding-top: clamp(2.2rem, 5vw, 4.6rem); padding-bottom: 1.7rem; }
+  .home-intro { padding-top: clamp(2.2rem, 5vw, 4.6rem); padding-bottom: 1.6rem; }
   .intro-copy { display: flex; flex-wrap: wrap; gap: 1.6rem 3rem; align-items: flex-end; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
   .intro-copy > div:first-child { flex: 1.2 1 min(100%, 26rem); }
   .intro-side { flex: .8 1 min(100%, 21rem); padding-bottom: .13rem; }
-  .intro-identity { display: flex; align-items: center; gap: .85rem; }
+  .intro-identity { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
   .intro-portrait { display: block; flex: 0 0 auto; width: clamp(3.75rem, 5.7vw, 5rem); height: auto; border-radius: 50%; border: 1px solid var(--line); }
-  h1 { margin-top: .7rem; font-size: clamp(3rem, 6vw, 6.05rem); line-height: 1.00; letter-spacing: -.053em; }
+  .home-location { font-size:.82rem; color:var(--muted); margin-top:.15rem; }
+  h1 { margin-top: 1rem; font-size: clamp(3rem, 6vw, 6.05rem); line-height: 1.00; letter-spacing: -.053em; }
+  .intro-small { color:var(--muted); margin-top:.7rem; }
   .intro-side .action-row { margin-top: .7rem; }
-  .section-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap: 1rem; margin-bottom: 1.75rem; }
+  .art-entry { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem 1.4rem; }
+  .art-entry p { color:var(--muted); }
+  .project-image { width:100%; }
   .project-arrow { color:var(--accent); font-size:.8em; }
-  .door-art { max-width: 31rem; }
+  .door-layout { align-items:center; }
+  .door-layout > :last-child { max-width: 34rem; margin-inline:auto; }
+  .notebook-list { border-top:1px solid var(--line); }
+  .notebook-list a { padding:1rem 0; border-bottom:1px solid var(--line); font-family:var(--display); font-size:clamp(1.35rem,2.5vw,1.85rem); }
+  .notebook-list a > span:last-child { color:var(--accent); }
   .working { align-items: stretch; }
   .connect { padding-bottom: clamp(4rem, 7vw, 6rem); }
-  @media (max-width: 47rem) { .desktop-break { display: none; } .door-art { max-width: none; } }
+  @media (max-width: 47rem) { .desktop-break { display: none; } .door-layout > :last-child { max-width:none; } }
 </style>

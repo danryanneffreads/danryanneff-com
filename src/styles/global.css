@@ -87,3 +87,25 @@ html.drn-high-contrast [data-reveal] { opacity: 1 !important; transform: none !i
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 html.drn-high-contrast .button { background: var(--paper) !important; color: var(--link) !important; }
 html.drn-high-contrast #art-viewer { background: var(--paper) !important; color: var(--ink) !important; }
+/* Editorial treatments shared by the art space, notebook, and project pages. */
+.page-lead { padding-block: clamp(2.3rem,5.5vw,4.85rem); }
+.page-lead h1 { text-wrap:balance; }
+.line-link { display:flex; align-items:center; justify-content:space-between; min-height:44px; gap:.7rem; text-decoration:none; color:var(--ink); }
+.line-link:hover { color:var(--accent); text-decoration:underline; }
+.section-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem 2rem; margin-bottom:clamp(1.25rem,3vw,2.15rem); }
+.section-head > * { min-width:0; }
+.short-rule { border-top:1px solid var(--line); padding-top:.8rem; }
+.feature-band { background:var(--muted-surface); padding-block:clamp(2.5rem,5vw,4.5rem); }
+.reading { max-width:45rem; margin-inline:auto; }
+.reading p { font-size:clamp(1.05rem,1.4vw,1.15rem); line-height:1.85; }
+.reading h2 { font-size:clamp(1.9rem,3.5vw,2.8rem); }
+.reading > * + * { margin-top:1.2rem; }
+.reading::after { content:""; display:block; clear:both; }
+html.drn-high-contrast .illuminated-initial { background:transparent !important; }
+@media print { .door-next, .view-text { display:none; } .art-figure { break-inside:avoid; } }
+/* Allow narrow layouts and enlarged text to reflow without horizontal scrolling. */
+h1, h2, h3, h4, p, li, figcaption, .eyebrow { overflow-wrap: anywhere; }
+.prose-flow, .action-row > *, .line-link > *, .reading { min-width: 0; max-width: 100%; }
+.intro-copy > *, .project-row > *, .idea-layout > *, .experience article > *, .service-list > article > * { min-width: 0; }
+.size-row { flex-wrap: wrap; }
+.size-row button { min-width: 44px; flex: 1 1 auto; }
