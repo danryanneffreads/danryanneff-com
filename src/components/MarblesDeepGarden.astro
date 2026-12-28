@@ -1,0 +1,213 @@
+---
+// MarblesDeepGarden — Astro twin of the standalone piece `marbles-deep-garden.html`.
+// Props: showHint (default true), showCaption (default false).
+//
+// Every SVG def id and its url(#..) reference is rewritten behind a random
+// per-instance prefix, so two of these can share a page without colliding.
+interface Props { showHint?: boolean; showCaption?: boolean }
+const { showHint = true, showCaption = false } = Astro.props;
+const p = "o" + Math.random().toString(36).slice(2, 8) + "-";
+const NS = "http://www.w3.org/2000/svg";
+let markup = `<button class="marbles" type="button" aria-label="Tip three more marbles onto the shelf">
+      <canvas aria-hidden="true"></canvas>
+      <span class="sr" data-live aria-live="polite"></span>
+    </button>`;
+markup = markup
+  .replace(/<button/, `<button data-prefix="${p}"`)
+  .replace(/id="([A-Za-z0-9_-]+)"/g, (_m, g) => `id="${p}${g}"`)
+  .replace(/url\(#([A-Za-z0-9_-]+)\)/g, (_m, g) => `url(#${p}${g})`)
+  .replace(/href="#([A-Za-z0-9_-]+)"/g, (_m, g) => `href="#${p}${g}"`);
+---
+
+<div class="ornament" data-ornament="marbles-deep-garden">
+  <Fragment set:html={markup} />
+</div>
+
+<style is:global>
+.ornament[data-ornament="marbles-deep-garden"]{position:relative;width:100%;color:#3b544b}.ornament[data-ornament="marbles-deep-garden"] .marbles{position:relative;display:block;width:100%;height:140px;
+    padding:0;border:0;background:transparent;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    line-height:0;}.ornament[data-ornament="marbles-deep-garden"] .marbles:focus-visible{outline:1.5px solid currentColor;outline-offset:10px;border-radius:10px}.ornament[data-ornament="marbles-deep-garden"] .marbles canvas{display:block;width:100%;height:100%}.ornament[data-ornament="marbles-deep-garden"] .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+
+<script>
+(function(){
+document.querySelectorAll('[data-ornament="marbles-deep-garden"]').forEach(init);
+
+function init(root){
+  const btn  = root.querySelector('.marbles');
+  const cv   = root.querySelector('canvas');
+  const live = root.querySelector('[data-live]');
+  if(!btn || !cv) return;
+
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PIG = ['#2f3e46','#354f52','#52796f','#84a98c','#1d2a2e','#6b8f71','#8fae94'];
+
+  let W=0,H=0,DPR=1,balls=[],raf=0,acc=0,last=0;
+  const BASE=()=>H*.66;
+  const MAX=90;
+
+  // ink comes from the element, so a dark register / different paper still works
+  let INK=[59,84,75];
+  function readInk(){
+    const m=getComputedStyle(root).color.match(/\d+(\.\d+)?/g);
+    if(m && m.length>=3) INK=[+m[0],+m[1],+m[2]];
+  }
+  const ink=(a)=>'rgba('+INK[0]+','+INK[1]+','+INK[2]+','+a+')';
+
+  function fit(){
+    const r=cv.getBoundingClientRect();
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    return W>0 && H>0;
+  }
+  function rgba(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+
+  function addBall(x,vy){
+    const r=6+Math.random()*11;
+    balls.push({
+      x, y:-r-Math.random()*40,
+      vx:(Math.random()-.5)*.7,
+      vy:vy!==undefined?vy:(.2+Math.random()*.5),
+      r, ci:Math.floor(Math.random()*PIG.length),
+      rot:Math.random()*6.283, spin:(Math.random()-.5)*.06,
+      settled:false
+    });
+    if(balls.length>MAX) balls.splice(0, balls.length-MAX);
+  }
+
+  function physics(){
+    const base=BASE();
+    for(const b of balls){
+      if(b.settled) continue;
+      b.vy+=.055;
+      b.x+=b.vx; b.y+=b.vy;
+      b.rot+=b.spin;
+      if(b.y+b.r>base){
+        b.y=base-b.r;
+        b.vy*=-.32;
+        b.vx*=.82;
+        if(Math.abs(b.vy)<.16){ b.vy=0; b.settled=true; b.vx*=.7; }
+      }
+      if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.7;}
+      if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.7;}
+    }
+    for(let i=0;i<balls.length;i++){
+      for(let j=i+1;j<balls.length;j++){
+        const a=balls[i], c=balls[j];
+        const dx=c.x-a.x, dy=c.y-a.y;
+        const d=Math.hypot(dx,dy), min=a.r+c.r;
+        if(d>0 && d<min){
+          const push=(min-d)*.5;
+          const nx=dx/d, ny=dy/d;
+          a.x-=nx*push; a.y-=ny*push;
+          c.x+=nx*push; c.y+=ny*push;
+          const rel=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
+          if(rel<0){
+            const imp=-rel*.45;
+            a.vx-=nx*imp; a.vy-=ny*imp;
+            c.vx+=nx*imp; c.vy+=ny*imp;
+          }
+          if(a.y+a.r>base) a.y=base-a.r;
+          if(c.y+c.r>base) c.y=base-c.r;
+        }
+      }
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const base=BASE();
+
+    // the shelf: a rule that thins away at both ends rather than stopping dead
+    const sg=ctx.createLinearGradient(0,0,W,0);
+    sg.addColorStop(0,ink(0));
+    sg.addColorStop(.09,ink(.26));
+    sg.addColorStop(.91,ink(.26));
+    sg.addColorStop(1,ink(0));
+    ctx.strokeStyle=sg; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,base+.5); ctx.lineTo(W,base+.5); ctx.stroke();
+
+    for(const b of balls){
+      const g=ctx.createRadialGradient(
+        b.x-b.r*.35,b.y-b.r*.4,b.r*.1,
+        b.x,b.y,b.r);
+      g.addColorStop(0,'rgba(255,255,255,.95)');
+      g.addColorStop(.42,rgba(PIG[b.ci],.92));
+      g.addColorStop(1,PIG[b.ci]);
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,6.2832); ctx.fill();
+
+      ctx.strokeStyle=ink(.2); ctx.lineWidth=.9;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r-.45,0,6.2832); ctx.stroke();
+
+      ctx.fillStyle='rgba(255,255,255,.62)';
+      ctx.beginPath();
+      ctx.ellipse(b.x-b.r*.32,b.y-b.r*.38,b.r*.2,b.r*.14,-.6,0,6.2832);
+      ctx.fill();
+    }
+  }
+
+  function tick(now){
+    raf=0;
+    if(!last) last=now;
+    const dt=Math.min(34,now-last); last=now;
+    acc+=dt;
+    if(acc>16){ physics(); acc=0; }
+    draw();
+    if(balls.some(b=>!b.settled)) raf=requestAnimationFrame(tick);
+  }
+  function start(){if(!reduce&&!raf){last=0;acc=0;raf=requestAnimationFrame(tick);}}
+
+  function seed(){
+    balls=[];
+    const n=Math.max(4,Math.round(W/95));
+    for(let i=0;i<n;i++) addBall(30+i*(W-60)/Math.max(1,n-1), .3+Math.random()*.4);
+  }
+
+  // settle a fresh stack without animating it
+  function settleFully(){
+    for(let k=0;k<420;k++) physics();
+    draw();
+  }
+
+  btn.addEventListener('click', ()=>{
+    const cx=W*(.2+Math.random()*.6);
+    for(let i=0;i<3;i++) addBall(cx+(Math.random()-.5)*26,.5);
+    if(reduce) settleFully(); else start();
+    if(live) live.textContent='Three more marbles tipped onto the shelf.';
+  });
+
+  let rt;
+  const refit=()=>{
+    clearTimeout(rt);
+    rt=setTimeout(()=>{
+      readInk();
+      if(!fit()) return;          // frame not laid out yet; ResizeObserver retries
+      seed();
+      if(reduce) settleFully(); else {settleFully();}
+    },150);
+  };
+  addEventListener('resize', refit);
+  if('ResizeObserver' in window){
+    new ResizeObserver(()=>{ if(cv.clientWidth && cv.clientHeight) refit(); }).observe(cv);
+  }
+
+  new MutationObserver(()=>{readInk();if(W>0)draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+  readInk();
+  if(fit()){
+    seed();
+    if(reduce) settleFully();
+    else settleFully();
+  }else{
+    refit();
+  }
+}
+})();
+</script>
