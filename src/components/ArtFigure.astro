@@ -5,7 +5,10 @@ const { work, eager = false, reveal = false, class: extraClass = '' } = Astro.pr
 ---
 <a class:list={['art-figure', 'art-link', extraClass]} href={work.image} data-art-title={work.title} data-art-alt={work.alt} data-reveal={reveal ? '' : undefined} aria-label={`View ${work.title} larger. ${work.alt}`}>
   <figure>
-    <img class="artwork-image" src={work.image} width={work.width} height={work.height} alt={work.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+    <picture>
+      <slot name="sources"/>
+      <img class="artwork-image" src={work.image} width={work.width} height={work.height} alt={work.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+    </picture>
     <figcaption class="art-caption"><strong>{work.title}</strong><span class="view-text" aria-hidden="true">View larger ↗</span></figcaption>
   </figure>
 </a>

@@ -25,7 +25,9 @@ const projects = [
         <div class="action-row"><a class="text-link" href="/about/">A little about me →</a><a class="text-link" href="/projects/">View my projects →</a></div>
       </div>
     </div>
-    <ArtFigure work={artwork.lake} eager/>
+    <ArtFigure work={artwork.lake} eager>
+      <source slot="sources" media="(width > 47rem)" srcset="/images/lake-mist-wide.webp" width="2560" height="1280"/>
+    </ArtFigure>
   </section>
 
   <section id="projects" class="section shell rule" aria-labelledby="projects-title">
