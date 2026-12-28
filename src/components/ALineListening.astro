@@ -1,0 +1,246 @@
+<div class="listening-line" data-listening-line hidden>
+  <button class="listening" type="button" aria-label="Settle a few more marks on the line">
+      <span class="thread" aria-hidden="true"></span>
+      <span class="echo" aria-hidden="true"></span>
+      <span class="marks" aria-hidden="true"></span>
+      <span class="sr" data-live aria-live="polite"></span>
+    </button>
+  <p class="hint">Add marks to the line.</p>
+</div>
+
+<style is:global>
+.listening-line[data-listening-line]{--l-ink:var(--ink);
+    --l-sage:#7f9c6c;
+    --l-gold:#a98f5f;
+    --l-rose:#c990a8;
+    --l-hint:var(--muted);
+    --l-paper:#f7f1e5;}
+.listening-line[data-listening-line]{position:relative;width:100%}
+.listening-line .listening{position:relative;
+    display:block;
+    width:100%;
+    height:124px;
+    padding:0;border:0;background:transparent;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    color:var(--l-ink);}
+.listening-line .listening:focus-visible{outline:1.5px solid var(--l-ink);outline-offset:-4px;border-radius:10px}
+.listening-line .thread{position:absolute;left:0;right:0;top:64px;height:1.4px;
+    background:currentColor;opacity:.62;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.listening-line .echo{position:absolute;left:0;right:0;top:97px;height:1px;
+    background:currentColor;opacity:.13;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);}
+.listening-line .marks{position:absolute;inset:0;pointer-events:none}
+.listening-line .mark{position:absolute;left:0;top:0;
+    transform:translate(-50%,-50%) translateY(-10px) scale(.45);
+    opacity:0;
+    transition:opacity .75s ease, transform 1s cubic-bezier(.16,.72,.18,1);
+    will-change:opacity,transform;}
+.listening-line .mark.settled{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}
+.listening-line .mark.out{opacity:0;transform:translate(-50%,-50%) translateY(6px) scale(.7);
+    transition:opacity .7s ease, transform .7s ease;}
+.listening-line .m-dot{border-radius:50%;background:currentColor;width:9px;height:9px}
+.listening-line .m-dot.sm{width:6px;height:6px}
+.listening-line .m-dot.lg{width:14px;height:14px}
+.listening-line .m-ring{border-radius:50%;border:1.6px solid currentColor;background:transparent;width:12px;height:12px}
+.listening-line .m-ring.lg{width:22px;height:22px;border-width:1.7px}
+.listening-line .m-ring.sm{width:8px;height:8px;border-width:1.3px}
+.listening-line .m-ell{border-radius:50%;border:1.6px solid currentColor;background:transparent;
+         width:26px;height:13px;transform:translate(-50%,-50%) rotate(-9deg) translateY(-10px) scale(.45)}
+.listening-line .m-ell.settled{transform:translate(-50%,-50%) rotate(-9deg) translateY(0) scale(1)}
+.listening-line .m-ell.out{transform:translate(-50%,-50%) rotate(-9deg) translateY(6px) scale(.7)}
+.listening-line .m-hollow{border-radius:50%;border:1.2px solid currentColor;background:transparent;width:9px;height:9px}
+.listening-line .m-tick{width:1.6px;border-radius:1px;background:currentColor;height:18px}
+.listening-line .m-tick.tall{height:28px;width:1.8px}
+.listening-line .m-tick.short{height:11px}
+.listening-line .m-bar{width:18px;height:2.6px;border-radius:2px;background:currentColor}
+.listening-line .m-stitch{display:flex;gap:6px;align-items:center;height:16px}
+.listening-line .m-stitch b{display:block;width:1.6px;height:13px;background:currentColor;border-radius:1px}
+.listening-line .m-stitch b:nth-child(2){height:16px}
+.listening-line .m-stitch b:nth-child(3){height:10px}
+.listening-line .m-arc{width:22px;height:11px;overflow:visible}
+.listening-line .m-arc svg{display:block;width:22px;height:11px;overflow:visible}
+.listening-line .m-arc path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.listening-line .m-sage{color:var(--l-sage)}
+.listening-line .m-gold{color:var(--l-gold)}
+.listening-line .m-rose{color:var(--l-rose)}@media (prefers-reduced-motion:reduce){.listening-line .mark, .listening-line .mark.settled, .listening-line .mark.out, .listening-line .m-ell, .listening-line .m-ell.settled, .listening-line .m-ell.out{transition:none!important}}
+.listening-line .hint{margin:2px 0 0;text-align:center;
+    font:400 .9rem/1.4 ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+    letter-spacing:.075em;color:var(--l-hint);opacity:1;
+    user-select:none;transition:opacity .6s ease;}
+html.dark .listening-line[data-listening-line]{--l-ink:#e8e1d0;--l-sage:#aac295;--l-gold:#d4b782;--l-rose:#e0b0c5;}
+html.dark .listening-line[data-listening-line] .hint{color:var(--muted)}
+.listening-line .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-listening-line]').forEach(init);
+
+function init(root){
+  const btn     = root.querySelector('.listening');
+  const marksEl = root.querySelector('.marks');
+  const live    = root.querySelector('[data-live]');
+  root.hidden = false;
+  const reduce  = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!btn || !marksEl) return;
+
+  const Y  = 64;         // the thread
+  const Y2 = 97;         // the echo line
+  const MIN_X = 7, MAX_X = 93;
+  const MAX_ADDED = 4;   // the rest state is the composition; a few may gather
+
+  const ARC = '<span class="m-arc"><svg viewBox="0 0 22 11"><path d="M1 8 Q 6 1 11 8 Q 16 1 21 8"/></svg></span>';
+
+  // ---- composed rest state ----
+  // cluster A (left, tight), a grand ring, a stitched trio, then a wide quiet spread
+  const REST = [
+    // A: a small gathering, deliberately uneven
+    [ 9,  Y -  3, 'm-dot sm',          ''],
+    [12.4,Y +  2, 'm-dot',             'sage'],
+    [15.2,Y -  1, 'm-tick',            ''],
+    [18.6,Y +  3, 'm-hollow',          ''],
+
+    // B: one grand ellipse, alone, and a dot riding above it
+    [28,  Y,      'm-ell',             ''],
+    [28.2,Y - 20, 'm-dot sm',          'gold'],
+
+    // C: the stitched trio, slightly off the line
+    [39,  Y +  1, 'm-stitch',          ''],
+    [41.6,Y -  2, 'm-tick short',      'sage'],
+
+    // D: the wide middle — a bar, a big ring, an arc escaping up
+    [49,  Y,      'm-bar',             ''],
+    [57,  Y -  1, 'm-ring lg',         ''],
+    [57,  Y + 22, 'm-dot sm',          'rose'],
+    [64,  Y - 24, 'm-arc',             ''],
+
+    // E: a long rest, then the last group
+    [74,  Y +  1, 'm-dot lg',          ''],
+    [78.5,Y -  2, 'm-tick tall',       ''],
+    [83,  Y +  2, 'm-dot sm',          'gold'],
+    [89,  Y -  1, 'm-ring sm',         'sage']
+  ];
+
+  const PICK = [
+    'm-dot','m-dot sm','m-dot lg',
+    'm-ring','m-ring sm','m-hollow',
+    'm-tick','m-tick short','m-bar',
+    'm-ell','m-arc','m-stitch'
+  ];
+
+  const used = [];
+  const nodes = [];
+
+  function build(form){
+    if(form === 'm-arc'){
+      const s = document.createElement('span');
+      s.className = 'mark m-arc';
+      s.innerHTML = '<svg viewBox="0 0 22 11"><path d="M1 8 Q 6 1 11 8 Q 16 1 21 8"/></svg>';
+      return s;
+    }
+    if(form === 'm-stitch'){
+      const s = document.createElement('span');
+      s.className = 'mark m-stitch';
+      s.innerHTML = '<b></b><b></b><b></b>';
+      return s;
+    }
+    const s = document.createElement('span');
+    s.className = 'mark ' + form;
+    return s;
+  }
+
+  function make(x, y, form, animate, delay, permanent){
+    const el = build(form);
+    el.style.left = x + '%';
+    el.style.top  = y + 'px';
+    if(delay) el.style.transitionDelay = delay + 'ms';
+    marksEl.appendChild(el);
+    nodes.push({ el, x, y, permanent: !!permanent });
+    used.push({ x, y });
+    if(animate && !reduce){
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('settled')));
+    } else {
+      el.classList.add('settled');
+    }
+    return el;
+  }
+
+  REST.forEach(([x, y, form, tone]) => {
+    const el = make(x, y, form, false, 0, true);
+    if(tone && el.classList) el.classList.add('m-' + tone);
+  });
+
+  // marks may share an x if they sit on a different row — like a chord
+  function freeAt(x, y){
+    return !used.some(u => Math.abs(u.x - x) < 3.4 && Math.abs(u.y - y) < 9);
+  }
+
+  // choose the emptiest spot on the line, so it stays balanced as it fills
+  function pickSpot(){
+    let best = null, bestScore = -1;
+    for(let t = 0; t < 90; t++){
+      const x = MIN_X + Math.random() * (MAX_X - MIN_X);
+      const r = Math.random();
+      let y;
+      if(r < .58)      y = Y  + Math.round(Math.random() * 5 - 2.5);
+      else if(r < .80) y = Y2 + Math.round(Math.random() * 4 - 2);
+      else             y = Y  + (Math.random() < .5 ? -1 : 1) * (17 + Math.random() * 8);
+
+      if(!freeAt(x, y)) continue;
+      // clearance to the nearest existing mark, weighted against the page edges
+      const clear = used.reduce((m,u) => Math.min(m, Math.abs(u.x - x)), 100);
+      const edge  = Math.min(x - MIN_X, MAX_X - x) / 14;
+      const score = clear + edge * 2;
+      if(score > bestScore){ bestScore = score; best = { x, y }; }
+    }
+    return best;
+  }
+
+  function retireOne(){
+    const added = nodes.filter(n => !n.permanent).length;
+    if(added <= MAX_ADDED) return;
+    const i = nodes.findIndex(n => !n.permanent);
+    if(i < 0) return;
+    const old = nodes.splice(i, 1)[0];
+    const u = used.findIndex(u => u.x === old.x && u.y === old.y);
+    if(u > -1) used.splice(u, 1);
+    old.el.classList.remove('settled');
+    old.el.classList.add('out');
+    const el = old.el;
+    setTimeout(() => el.remove(), reduce ? 0 : 780);
+  }
+
+  let busy = false;
+  btn.addEventListener('click', () => {
+    if(busy) return;
+    busy = true;
+    setTimeout(() => busy = false, 160);
+
+    const n = 1 + Math.floor(Math.random() * 2);       // 1 or 2 — restraint
+    for(let i = 0; i < n; i++){
+      const spot = pickSpot();
+      if(!spot) continue;
+      const { x, y } = spot;
+
+      let form = PICK[Math.floor(Math.random() * PICK.length)];
+      let tone = (Math.random() < .32)
+        ? ' m-' + ['sage','gold','rose'][Math.floor(Math.random()*3)]
+        : '';
+      if(/^m-(arc|stitch)$/.test(form)) tone = '';   // those carry no extra tone
+      form += tone;
+
+      make(x, y, form, true, i * 130 + Math.random() * 90);
+      retireOne();
+    }
+
+    if(live) live.textContent = 'A mark or two settled onto the line.';
+
+  });
+}
+})();
+</script>
