@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArtFigure from '../components/ArtFigure.astro';
 import Doorways from '../components/Doorways.astro';
+import MarblesDeepGarden from '../components/MarblesDeepGarden.astro';
 import { artwork } from '../lib/artwork';
 const projects = [
   { title: 'Mandalafy', href: '/mandalafy/', image: '/images/mandala-woven-sunlight-660.webp', alt: 'Intricate gold and colorful geometric mandala', description: 'Draw, choose colors, and create symmetrical mandalas.' },
@@ -64,7 +65,8 @@ const projects = [
     </div>
   </section>
 
-  <section id="ways-to-work" class="rule section">
+  <div class="personal-ornament shell"><MarblesDeepGarden showHint={false} /></div>
+  <section id="ways-to-work" class="section">
     <div class="shell split working">
       <div class="prose-flow">
         <p class="eyebrow">My working life</p>
@@ -113,6 +115,10 @@ const projects = [
   .notebook-list a { padding:1rem 0; border-bottom:1px solid var(--line); font-family:var(--display); font-size:clamp(1.35rem,2.5vw,1.85rem); }
   .notebook-list a > span:last-child { color:var(--accent); }
   .working { align-items: stretch; }
+  .personal-ornament { max-width:41rem; margin:0 auto -1.5rem; }
+  .personal-ornament :global(.ornament[data-ornament="marbles-deep-garden"]) { color:var(--muted); }
+  .personal-ornament :global(.marbles) { height:102px; }
+  @media (max-width:47rem) { .personal-ornament :global(.marbles) { height:90px; } }
   .connect { padding-bottom: clamp(4rem, 7vw, 6rem); }
   @media (max-width: 47rem) { .desktop-break { display: none; } .door-layout > :last-child { max-width:none; } }
 </style>
