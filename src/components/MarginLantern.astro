@@ -1,0 +1,32 @@
+---
+// Import this component into an Astro page as <MarginLantern />.
+// Initially lit is optional; max-width defaults to 300px. Override width with a parent container.
+interface Props { initiallyLit?: boolean }
+const { initiallyLit=false }=Astro.props;
+const prefix="ml-"+Math.random().toString(36).slice(2);
+function frame(lit: boolean,prefix: string){
+ const glow=prefix+'-glow',metal=prefix+'-metal',glass=prefix+'-glass';
+ let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 224" width="100%" aria-hidden="true" focusable="false"><defs><radialGradient id="${glow}"><stop stop-color="#ffdb8e" stop-opacity="${lit?.75:0}"/><stop offset=".45" stop-color="#edbd68" stop-opacity="${lit?.29:0}"/><stop offset="1" stop-color="#edbd68" stop-opacity="0"/></radialGradient><linearGradient id="${metal}"><stop stop-color="#655c40"/><stop offset=".44" stop-color="#c4a36a"/><stop offset=".63" stop-color="#b69a65"/><stop offset="1" stop-color="#6a725a"/></linearGradient><radialGradient id="${glass}" cx=".46" cy=".7" r=".8"><stop stop-color="${lit?"#fff5ce":"#c3d0be"}"/><stop offset=".48" stop-color="${lit?"#ebba69":"#8ea99a"}"/><stop offset="1" stop-color="${lit?"#9c7650":"#5b7770"}"/></radialGradient></defs><circle cx="151" cy="111" r="104" fill="url(#${glow})"/><path d="M 44 44 C 46 15 87 5 102 30 C 115 50 75 62 70 40 C 65 17 125 2 151 27 Q 159 32 151 40" stroke="url(#${metal})" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M 58 23 Q 68 3 89 9 Q 79 26 58 23 M 106 15 Q 116 1 131 13 Q 123 26 106 15" fill="#9aab8f" stroke="#8b946d" stroke-width=".65"/><circle cx="151" cy="39" r="4" fill="none" stroke="#a38e60" stroke-width="2"/><path d="M 151 43 V 56" stroke="url(#${metal})" stroke-width="2.4"/><path d="M 124 68 Q 151 39 178 68 L 178 74 H 124 Z" fill="url(#${metal})" stroke="#676f59" stroke-width="1.1"/><path d="M 130 65 Q 151 48 172 65" stroke="#ead4a0" stroke-width="1" fill="none"/><path d="M 111 76 Q 151 63 191 76 L 181 147 Q 151 162 121 147 Z" fill="url(#${glass})" stroke="#626b58" stroke-width="2.8"/><path d="M 111 76 Q 151 63 191 76 L 186 84 Q 151 75 116 84 Z" fill="url(#${metal})" stroke="#72765b" stroke-width="1"/><path d="M 121 147 Q 151 162 181 147 L 175 157 Q 151 171 127 157 Z" fill="url(#${metal})" stroke="#6b7258" stroke-width="1"/><path d="M 132 79 Q 127 116 137 152 M 170 79 Q 175 116 165 152 M 151 78 V 157" stroke="#797d61" stroke-width="1.6" fill="none"/><path d="M 119 93 Q 130 112 123 130 M 183 93 Q 172 112 179 130" stroke="${lit?"#fff0bc":"#d7e2cf"}" stroke-width="1" fill="none" opacity=".7"/>`;
+ if(lit){h+='<ellipse cx="151" cy="126" rx="16" ry="21" fill="#ffecab" opacity=".28"/><path d="M 151 140 C 136 137 144 126 152 116 C 151 127 165 134 151 140 Z" fill="#fff9e3"/><path d="M 151 139 C 146 136 151 130 153 126 Q 159 137 151 139" fill="#e6b56c"/><g transform="translate(224 100) rotate(-19)"><path d="M 0 0 Q -21 -24 -24 -5 Q -19 9 -2 5 Q -15 13 -11 16 Q 0 14 0 0" fill="#d3bc91" stroke="#a38e67" stroke-width=".6"/><path d="M 0 0 Q 21 -24 24 -5 Q 19 9 2 5 Q 15 13 11 16 Q 0 14 0 0" fill="#e6cc9b" stroke="#a38e67" stroke-width=".6"/><path d="M 0 11 V -6 Q -2 -12 -6 -13 M 0 -6 Q 3 -12 7 -13" stroke="#8b7857" stroke-width="1.2" fill="none"/></g>';
+ for(let i=0;i<7;i++)h+=`<circle cx="${151+Math.cos(i*2.39996)*(68+i*3)}" cy="${110+Math.sin(i*2.39996)*(47+i*4)}" r="${i%3===0?1.7:.8}" fill="#ebc67c" opacity=".67"/>`;}
+ return h+`<path d="M 151 166 Q 140 171 151 178 Q 162 171 151 166 M 151 178 V 187" fill="url(#${metal})" stroke="#968358" stroke-width="1.2"/><circle cx="151" cy="189" r="2.7" fill="#b9a06c"/></svg>`;
+}
+---
+<button class="margin-lantern" type="button" data-margin-lantern aria-label="Lantern" aria-pressed={initiallyLit} title={initiallyLit?"Extinguish the lantern":"Light the lantern"}>
+ <span class="margin-lantern-frame" data-lantern-frame hidden={initiallyLit} set:html={frame(false,prefix+"-off")} />
+ <span class="margin-lantern-frame" data-lantern-frame hidden={!initiallyLit} set:html={frame(true,prefix+"-on")} />
+</button>
+<style>
+.margin-lantern{display:block;width:100%;max-width:300px;padding:0;border:0;background:none;cursor:pointer;border-radius:5px;overflow:hidden;touch-action:manipulation;line-height:0}.margin-lantern:focus-visible{outline:2px solid #ae9268;outline-offset:4px}.margin-lantern-frame{display:block;width:100%}.margin-lantern-frame[hidden]{display:none!important}.margin-lantern-frame :global(svg){display:block;width:100%;height:auto}.margin-lantern-hint{font:inherit;font-size:.82rem;text-align:center;opacity:.70;margin:.55rem 0 0;line-height:1.4}
+</style>
+<script>
+function initMarginLanterns(){
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-margin-lantern]')){
+  if(button.dataset.ready==='true')continue;
+  button.dataset.ready='true';
+  const frames=Array.from(button.querySelectorAll<HTMLElement>('[data-lantern-frame]'));
+  let lit=button.getAttribute('aria-pressed')==='true';
+  button.addEventListener('click',()=>{lit=!lit;frames.forEach((frame,i)=>{frame.hidden=i!==(lit?1:0)});button.setAttribute('aria-pressed',String(lit));button.title=lit?'Extinguish the lantern':'Light the lantern'});
+ }
+}initMarginLanterns();document.addEventListener('astro:page-load',initMarginLanterns);
+</script>
