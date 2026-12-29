@@ -2,7 +2,7 @@ export const SITE_NAME = 'DanRyanNeff.com';
 export const SITE_URL = 'https://danryanneff.com';
 
 export const DEFAULT_DESCRIPTION =
-  'Dan Ryan Neff — art, digital projects, creative experiments, and practical work, in Madison, Wisconsin.';
+  'Dan Ryan Neff — website design, interactive art, photography, and professional work, in Madison, Wisconsin.';
 
 export const OG_IMAGE = 'https://danryanneff.com/images/orange-loops.webp';
 
@@ -40,7 +40,7 @@ export const seoMetadata = {
   },
   '/projects/': {
     title: 'Projects - DanRyanNeff.com',
-    description: 'Artwork and digital projects by Dan Ryan Neff, including Mandalafy, LandingBio, and ImagineThis.Site.',
+    description: 'Website prototypes, creative tools and interactive art by Dan Ryan Neff.',
   },
   '/contact/': {
     title: 'Contact - DanRyanNeff.com',
@@ -55,3 +55,4 @@ export const seoMetadata = {
     description: DEFAULT_DESCRIPTION,
   },
 };
+

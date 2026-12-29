@@ -3,53 +3,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import IlluminatedInitial from '../components/IlluminatedInitial.astro';
 import ArtFigure from '../components/ArtFigure.astro';
 import { artwork } from '../lib/artwork';
+const notes = [
+  { id:'ideas-into-things', title:'Why I build working prototypes' },
+  { id:'a-place-of-our-own', title:'A place of our own on the web' },
+  { id:'little-things', title:'Interactive web ornaments' },
+  { id:'creative-process', title:'Keeping the creative process' },
+];
 ---
-<BaseLayout title="Notes | Dan Ryan Neff" description="Short notes about website prototyping, personal websites, and interactive web design." ogImage="https://danryanneff.com/images/SubtleCircles.webp">
+<BaseLayout title="Notes | Dan Ryan Neff" description="Notes on website prototyping, independent websites, interactive details and the creative process." ogImage="https://danryanneff.com/images/SubtleCircles.webp">
   <section class="shell page-lead note-intro">
-    <div class="prose-flow measure"><h1>Notes.</h1><p class="lede">Short notes from my web design and creative experiments.</p></div>
+    <div class="prose-flow measure"><h1>Notes.</h1><p class="lede">A few observations from my work in web design, art and technology.</p></div>
     <nav aria-label="Notes on this page" class="note-index">
-      <a class="line-link" href="#ideas-into-things">Website prototyping <span aria-hidden="true">↓</span></a>
-      <a class="line-link" href="#a-place-of-our-own">A place of our own on the web <span aria-hidden="true">↓</span></a>
-      <a class="line-link" href="#little-things">Interactive web ornaments <span aria-hidden="true">↓</span></a>
+      {notes.map(note=><a class="line-link" href={'#'+note.id}>{note.title}<span aria-hidden="true">↓</span></a>)}
     </nav>
   </section>
-  <section class="shell section rule" id="ideas-into-things">
+  <section class="shell note-section rule" id="ideas-into-things">
     <article class="reading">
-      <h2>Website prototyping.</h2>
-      <p><IlluminatedInitial letter="A" width={112}/> working website prototype lets me test the layout, navigation and interactive features instead of only discussing them. Modern development tools, including AI, help me build and revise these prototypes quickly.</p>
-      <p>I use ImagineThis.Site to collect prototypes and experiments. Each gives me a chance to test a design choice and reuse the parts that work.</p>
-      
+      <h2>Why I build working prototypes.</h2>
+      <p class="initial-hint">Touch or click the illustrated A to reveal its garden.</p>
+      <p><IlluminatedInitial letter="A" width={112}/> working website prototype makes a conversation about design much more concrete. Rather than describing how a page might look, I can build it and see how it actually feels to navigate. A layout that seems good on a large screen might need a different approach on a phone.</p>
+      <p>Modern development tools, including AI, make this process faster. That gives me more time to evaluate what is useful, what is beautiful, and what should be left out. I collect examples and interactive experiments at <a href="https://imaginethis.site/">ImagineThis.Site</a>.</p>
+      <a class="text-link" href="/imaginethis-site/">Explore the website projects →</a>
     </article>
   </section>
-  <section class="shell rule section" id="a-place-of-our-own">
+  <section class="shell rule note-section" id="a-place-of-our-own">
     <article class="reading">
       <h2>A place of our own on the web.</h2>
-      <p>A personal website gives me control over how I publish and organize my artwork, projects, and writing, without relying on a social media profile.</p>
-      <p>I’ve moved my professional services to DanCan.Help so this site can focus more on my personal interests and creative work.</p>
-      
-      
-      <a class="text-link" href="/landingbio/">The LandingBio project →</a>
+      <p>A personal website lets me decide how to present my artwork, projects and writing without relying on a social media profile or an algorithmic feed. I like knowing I can change what visitors see, and give different interests room to develop over time.</p>
+      <p>It doesn't have to be elaborate. A small page with a photo, a few paragraphs and the right links can be useful on its own. That is the idea behind <a href="/landingbio/">LandingBio</a>.</p>
+      <p>I've separated my professional services at <a href="https://dancan.help/">DanCan.Help</a> so this site can remain a personal home for a wider range of interests.</p>
     </article>
   </section>
-  <section class="shell rule section" id="little-things">
+  <section class="shell rule note-section" id="little-things">
     <article class="reading">
       <h2>Interactive web ornaments.</h2>
-      <p>I've been experimenting with small interactive details that can be reused on different websites: decorative initials, dividers, and artwork that responds to a touch.</p>
-      <p>Try the illustrated A in the first note. Touch or click it to reveal a miniature garden.</p>
-      <p>I prefer subtle, optional interactions that don't interrupt reading or navigation.</p>
-      <a class="text-link" href="https://imaginethis.site/studio/">See more experiments in ImagineThisStudio ↗</a>
+      <p>I've been exploring ways to place art directly into ordinary parts of a web page: an illustrated first letter, a divider, or a small image. These details can be beautiful on their own and reveal another layer when someone touches them.</p>
+      <p>My favorite examples don't interrupt the page or ask for much attention. The illuminated A above is one experiment. A lantern that lights up when you touch it is another.</p>
+      <a class="text-link" href="https://imaginethis.site/studio/">Explore ImagineThisStudio →</a>
     </article>
   </section>
-  <section class="shell rule section">
-    <ArtFigure work={artwork.planets} reveal/>
+  <section class="shell rule note-section" id="creative-process">
+    <article class="reading">
+      <h2>Keeping the creative process.</h2>
+      <p>A tool that creates an image instantly can be useful, but making art can also be valuable for the time and attention it takes. When drawing a mandala, choosing a color or trying a new shape is part of the experience.</p>
+      <p>With Mandalafy, the software makes the symmetry possible, but the person drawing still makes the creative choices. I want to preserve that experience as the tools evolve.</p>
+      <a class="text-link" href="/mandalafy/">Explore Mandalafy →</a>
+    </article>
+  </section>
+  <section class="shell rule note-section end-art">
+    <ArtFigure work={artwork.planets}/>
     <p class="lede measure mt-4">Questions or feedback? <a class="text-link" href="/contact/">Get in touch.</a></p>
   </section>
 </BaseLayout>
 <style>
-  .note-intro { display:flex; align-items:flex-end; flex-wrap:wrap; gap:2rem clamp(2rem,6vw,6rem); }
-  .note-intro > div {flex:1 1 min(100%,23rem);}
-  .note-index {flex:1 1 min(100%,22rem); border-top:1px solid var(--line); }
-  .note-index a { padding:.9rem 0; border-bottom:1px solid var(--line); font-weight:600; }
-  .note-index a span {color:var(--accent);}
-  .reading :global(.illuminated-initial) { margin-inline-end:.8em; }
+  .note-intro{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1.5rem clamp(2rem,6vw,6rem)}
+  .note-intro>div{flex:1 1 min(100%,23rem)}
+  .note-index{flex:1 1 min(100%,22rem);border-top:1px solid var(--line)}
+  .note-index a{padding:.75rem 0;border-bottom:1px solid var(--line);font-weight:600}
+  .note-index a span{color:var(--accent)}
+  .note-section{padding-block:clamp(2rem,4vw,3.4rem)}
+  .reading :global(.illuminated-initial){margin-inline-end:.8em}
+  .reading p a{text-decoration:underline;text-underline-offset:.2em}
+  .reading .initial-hint{font-size:.87rem;color:var(--muted);margin-top:.55rem}
+  .end-art :global(.art-figure){max-width:45rem;margin-inline:auto}
+  .end-art>p{margin-inline:auto}
 </style>

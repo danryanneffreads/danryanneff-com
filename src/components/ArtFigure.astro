@@ -9,7 +9,7 @@ const { work, eager = false, reveal = false, class: extraClass = '' } = Astro.pr
       <slot name="sources"/>
       <img class="artwork-image" src={work.image} width={work.width} height={work.height} alt={work.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
     </picture>
-    <figcaption class="art-caption"><strong>{work.title}</strong><span class="view-text" aria-hidden="true">View larger ↗</span></figcaption>
+    <figcaption class="art-caption"><strong>{work.title}</strong><span class="view-text" aria-hidden="true">View larger +</span></figcaption>
   </figure>
 </a>
 <style>
@@ -18,3 +18,4 @@ const { work, eager = false, reveal = false, class: extraClass = '' } = Astro.pr
   .view-text { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color:var(--accent); text-decoration: underline; text-underline-offset:.2em; }
   .art-figure:hover .view-text { color:var(--accent-dark); }
 </style>
+

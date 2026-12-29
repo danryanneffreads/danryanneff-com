@@ -36,17 +36,24 @@ const artwork = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 238" a
       <circle cx="-10" cy="-6" r="1.7" fill="#F6DBA4"/><circle cx="10" cy="-6" r="1.7" fill="#F6DBA4"/>
     </g><circle cx="25.00" cy="198.00" r="0.65" fill="#F4DA9F"/><circle cx="33.15" cy="204.94" r="0.93" fill="#F4DA9F"/><circle cx="41.30" cy="196.21" r="1.21" fill="#F4DA9F"/><circle cx="49.45" cy="191.52" r="0.65" fill="#F4DA9F"/><circle cx="57.60" cy="201.46" r="0.93" fill="#F4DA9F"/><circle cx="65.75" cy="203.59" r="1.21" fill="#F4DA9F"/><circle cx="73.90" cy="193.10" r="0.65" fill="#F4DA9F"/><circle cx="82.05" cy="193.67" r="0.93" fill="#F4DA9F"/><circle cx="90.20" cy="204.01" r="1.21" fill="#F4DA9F"/><circle cx="98.35" cy="200.78" r="0.65" fill="#F4DA9F"/><circle cx="106.50" cy="191.27" r="0.93" fill="#F4DA9F"/><circle cx="114.65" cy="196.96" r="1.21" fill="#F4DA9F"/><circle cx="122.80" cy="205.00" r="0.65" fill="#F4DA9F"/><circle cx="130.95" cy="197.24" r="0.93" fill="#F4DA9F"/><circle cx="139.10" cy="191.20" r="1.21" fill="#F4DA9F"/><circle cx="147.25" cy="200.51" r="0.65" fill="#F4DA9F"/><circle cx="155.40" cy="204.15" r="0.93" fill="#F4DA9F"/><circle cx="163.55" cy="193.90" r="1.21" fill="#F4DA9F"/><circle cx="171.70" cy="192.90" r="0.65" fill="#F4DA9F"/></g><path d="M98 17L101 22L98 27L95 22Z M98 210L101 215L98 220L95 215Z" fill="#EAD399"/></svg>`.replaceAll("__PREFIX__", instance).replaceAll("__LETTER__",escapeSvg(safeLetter));
 ---
-<button type="button" class="illuminated-initial" data-illuminated-initial aria-pressed="false" aria-label="Reveal the garden within the initial" title="Touch the initial" style={`--illuminated-width:${safeWidth}px`} set:html={artwork} /><span class="illuminated-letter-sr">{safeLetter}</span>
+<button type="button" class="illuminated-initial" data-illuminated-initial aria-pressed="false" aria-label="Reveal the garden within the initial" title="Touch or click the initial to reveal its garden" style={`--illuminated-width:${safeWidth}px`} set:html={artwork} /><span class="illuminated-letter-sr">{safeLetter}</span>
 <style is:global>
 
 .illuminated-initial {box-sizing:border-box;float:left;display:block;width:min(var(--illuminated-width,148px),42%);height:auto;margin:.18em 1em .55em 0;border:0;padding:0;background:none;line-height:0;cursor:pointer;touch-action:manipulation;border-radius:2px;filter:drop-shadow(1px 2px 1px #392a1c20);}
 .illuminated-initial svg{width:100%;height:auto;display:block}
-.illuminated-initial:focus-visible{outline:2px solid #25767a;outline-offset:4px}
+.illuminated-initial:focus-visible{outline:3px solid var(--focus,#25767a);outline-offset:4px}
 .illuminated-initial .garden-awake{opacity:0;transition:opacity 650ms ease}
 .illuminated-initial .garden-asleep{opacity:1;transition:opacity 650ms ease}
 .illuminated-initial[aria-pressed="true"] .garden-awake{opacity:1}
 .illuminated-initial[aria-pressed="true"] .garden-asleep{opacity:0}
 .illuminated-letter-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;clip-path:inset(50%)}
+/* A single gentle preview when the letter first enters view; no ongoing loop. */
+@media(prefers-reduced-motion:no-preference){
+  .illuminated-initial[data-preview][aria-pressed="false"] .garden-awake{animation:garden-hint 4s 700ms ease-in-out 1}
+  .illuminated-initial[data-preview][aria-pressed="false"] .garden-asleep{animation:garden-dim 4s 700ms ease-in-out 1}
+  @keyframes garden-hint{0%,100%{opacity:0}42%,62%{opacity:.57}}
+  @keyframes garden-dim{0%,100%{opacity:1}42%,62%{opacity:.66}}
+}
 @media(prefers-reduced-motion:reduce){.illuminated-initial .garden-awake,.illuminated-initial .garden-asleep{transition:none}}
 </style>
 <script>
@@ -55,7 +62,18 @@ function initIlluminatedInitials(){
   document.querySelectorAll('[data-illuminated-initial]').forEach(button=>{
     if(button.hasAttribute('data-initial-ready')) return;
     button.setAttribute('data-initial-ready','');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          if (!button.hasAttribute('data-interacted')) button.setAttribute('data-preview','');
+          observer.disconnect();
+        }
+      }, {threshold: .55});
+      observer.observe(button);
+    }
     button.addEventListener('click',()=>{
+      button.setAttribute('data-interacted','');
+      button.removeAttribute('data-preview');
       const open=button.getAttribute('aria-pressed')!=='true';
       button.setAttribute('aria-pressed',String(open));
     });
@@ -64,3 +82,4 @@ function initIlluminatedInitials(){
 initIlluminatedInitials();
 document.addEventListener('astro:page-load',initIlluminatedInitials);
 </script>
+

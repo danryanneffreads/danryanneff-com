@@ -3,63 +3,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArtFigure from '../components/ArtFigure.astro';
 import { artwork } from '../lib/artwork';
 ---
-<BaseLayout title="About | Dan Ryan Neff" description="Dan Ryan Neff's background, digital art, web projects, and professional work in Madison, Wisconsin.">
+<BaseLayout title="About | Dan Ryan Neff" description="Dan Ryan Neff's work in web design, digital art, executive assistance, and daily money management in Madison, Wisconsin.">
   <section class="page-lead shell split about-intro">
     <div class="prose-flow">
       <p class="eyebrow">Madison, Wisconsin</p>
       <h1>A little about me.</h1>
-      <p class="lede">I'm Dan. I design and build websites, provide executive assistance, and help people manage their everyday finances.</p>
-      <p>My strengths are organizing information, simplifying processes, and using technology to solve practical problems. I also create digital artwork and experiment with interactive design.</p>
-      <a class="text-link" href="/projects/">Explore my projects →</a>
+      <p class="lede">I'm Dan. I design and build websites, create interactive tools, and help people organize their work and everyday finances.</p>
+      <p>I enjoy solving practical problems as well as exploring creative ideas. My background in operations taught me to pay attention to how people, information and processes fit together. Today that perspective informs my work with technology, design and organization.</p>
+      <div class="action-row"><a class="text-link" href="#working-life">My working life ↓</a><a class="text-link" href="/projects/">Explore my projects →</a></div>
     </div>
     <figure class="portrait">
       <img src="/images/dan-ryan-neff.webp" width="500" height="500" alt="Dan Ryan Neff smiling outdoors" loading="eager" decoding="async"/>
       <figcaption class="art-caption">Dan Ryan Neff</figcaption>
     </figure>
   </section>
-  <section class="section shell rule split" aria-labelledby="curiosity-title">
-    <div class="prose-flow">
-      <h2 id="curiosity-title">Art &amp; interactive design.</h2>
-      <p class="lede">I love the way the petals of a water lily fan out from the center. I explore that same symmetry in my digital art and in my <a href="/mandalafy/">Mandalafy</a> project.</p>
-      <a class="text-link" href="/notes/">A few thoughts in my notebook →</a>
-    </div>
-    <ArtFigure work={artwork.lily} reveal/>
-  </section>
-  <section class="feature-band">
-    <div class="shell split">
-      <h2>Accessible web design.</h2>
-      <div class="prose-flow">
-        <p class="lede">I care about readability, straightforward navigation, and interactive design that works with a keyboard or touchscreen.</p>
-        <p>The Display menu on this site lets you adjust text size and contrast. You can also switch between light and dark themes.</p>
-      </div>
-    </div>
-  </section>
-  <section id="working-life" class="section shell">
-    <div class="measure prose-flow"><h2>My working life.</h2></div>
+
+  <section id="working-life" class="section shell rule">
+    <h2>My working life.</h2>
     <div class="experience">
-      <article><h3>Website design &amp; development</h3><div><p>I design websites, develop interactive tools, and use technology to make information easier to find and use.</p><a class="text-link" href="/projects/">Explore my web projects →</a></div></article>
-      <article><h3>Executive assistance</h3><p>I work as an executive assistant, supporting planning, communication, organization, and day-to-day administrative work.</p></article>
-      <article><h3>Daily money management</h3><div><p>I help individuals and families with bills, financial records, and other everyday financial responsibilities while respecting their independence.</p><a class="text-link" href="/dmm/">About daily money management →</a></div></article>
-      <article><h3>Earlier experience</h3><p>Before my current work, I spent more than 20 years in telecommunications operations, including staff supervision and day-to-day coordination. I studied Spanish in college.</p></article>
+      <article><h3>Website design &amp; development</h3><div><p>I build websites and working prototypes, organize content, develop interactive features, and help people think through how to make a website useful and manageable.</p><a class="text-link" href="/projects/">Explore my web projects →</a></div></article>
+      <article><h3>Executive assistance</h3><p>I work as an executive assistant, supporting planning, communication, scheduling and day-to-day administrative work.</p></article>
+      <article><h3>Daily money management</h3><div><p>I help individuals and families stay on top of bills, financial records, and everyday financial responsibilities while respecting their independence.</p><a class="text-link" href="https://dancan.help/money-management/">Daily money management services →</a></div></article>
+      <article><h3>Earlier experience</h3><p>I spent more than 20 years in telecommunications operations, including staff supervision and day-to-day coordination. I earned a bachelor's degree in Spanish at Washington University in St. Louis.</p></article>
     </div>
-    <aside class="callout prose-flow">
-      <h3>DanCan.Help</h3>
-      <p>You can find details about my independent professional services at DanCan.Help.</p>
-      <a class="button" href="https://dancan.help/">Visit DanCan.Help ↗</a>
+    <aside class="callout professional-callout">
+      <div class="prose-flow"><h3>DanCan.Help</h3><p>My professional website brings together my independent technology and daily money management services.</p></div>
+      <a class="button" href="https://dancan.help/">Visit DanCan.Help →</a>
     </aside>
   </section>
-  <section class="section shell rule">
-    <h2>Let's connect.</h2><p class="lede measure mt-3">I'd be glad to hear from you about art, web projects, or shared interests.</p><a class="text-link mt-4" href="/contact/">Get in touch →</a>
+
+  <section class="feature-band" aria-labelledby="curiosity-title">
+    <div class="shell split">
+      <div class="prose-flow">
+        <h2 id="curiosity-title">What I enjoy making.</h2>
+        <p class="lede">I have painted, photographed the natural world, explored geometric and abstract art, and built tools that let people create their own designs.</p>
+        <p>I love the way the petals of a water lily fan out from the center. That interest in symmetry carries into <a class="inline-link" href="/mandalafy/">Mandalafy</a>, while <a class="inline-link" href="https://imaginethis.site/studio/">ImagineThisStudio</a> explores how art can live and respond within a web page.</p>
+        <a class="text-link" href="/art/">Art &amp; photography →</a>
+      </div>
+      <ArtFigure work={artwork.lily}/>
+    </div>
+  </section>
+
+  <section class="shell section split">
+    <div class="prose-flow">
+      <h2>Accessible, usable websites.</h2>
+      <p class="lede">I care about readable text, clear navigation and interactive design that works with a keyboard or touchscreen.</p>
+      <p>Use the Display menu to adjust text size or contrast, or switch between light and dark themes. Those choices are available throughout this site.</p>
+    </div>
+    <div class="prose-flow">
+      <h3>Let's connect.</h3><p>If you have a project in mind or want to talk about art, design, technology or shared interests, I'd welcome a conversation.</p><a class="text-link" href="/contact/">Get in touch →</a>
+    </div>
   </section>
 </BaseLayout>
 <style>
-  .about-intro { align-items:center; }
-  .about-intro > .portrait { flex: 0 1 min(100%, 22rem); margin-inline: auto; }
-  .portrait img { width: 100%; height: auto; }
-  #curiosity-title { text-wrap: balance; }
-  [aria-labelledby="curiosity-title"] :global(.artwork-image) { aspect-ratio: 1; object-fit: cover; object-position: 50% 65%; }
-  .experience { margin-block: 1.8rem; }
-  .experience article { display: flex; flex-wrap: wrap; align-items: baseline; gap: .7rem 2.2rem; border-top: 1px solid var(--line); padding-block: 1.5rem; }
-  .experience h3 { flex: 0 1 16rem; min-width: 0; }
-  .experience article > :last-child { flex: 1 1 min(100%, 23rem); color: var(--muted); }
+  .about-intro{align-items:center}
+  .about-intro>.portrait{flex:0 1 min(100%,20rem);margin-inline:auto}
+  .portrait img{width:100%;height:auto}
+  .experience{margin-block:1.7rem}
+  .experience article{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem 2rem;border-top:1px solid var(--line);padding-block:1.3rem}
+  .experience h3{flex:0 1 16rem;min-width:0}
+  .experience article>:last-child{flex:1 1 min(100%,23rem);color:var(--muted)}
+  .professional-callout{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
+  .professional-callout>div{flex:1 1 min(100%,20rem)}
+  .inline-link{text-decoration:underline}
+  .feature-band :global(.art-figure){max-width:29rem;margin-inline:auto}
+  .feature-band :global(.artwork-image){aspect-ratio:1;object-fit:cover;object-position:50% 65%}
 </style>
