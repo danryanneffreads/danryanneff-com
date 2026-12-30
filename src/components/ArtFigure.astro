@@ -3,7 +3,7 @@ import type { Artwork } from '../lib/artwork';
 interface Props { work: Artwork; eager?: boolean; reveal?: boolean; class?: string; }
 const { work, eager = false, reveal = false, class: extraClass = '' } = Astro.props;
 ---
-<a class:list={['art-figure', 'art-link', extraClass]} href={work.image} data-art-title={work.title} data-art-alt={work.alt} data-reveal={reveal ? '' : undefined} aria-label={`View ${work.title} larger. ${work.alt}`}>
+<a class:list={['art-figure', 'art-link', extraClass]} href={work.image} data-art-title={work.title} data-art-alt={work.alt} data-reveal={reveal ? '' : undefined}>
   <figure>
     <picture>
       <slot name="sources"/>

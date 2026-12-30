@@ -12,8 +12,8 @@ const calUrl = 'https://cal.com/danryanneff/conversation';
       <p class="lede">I welcome questions about my projects, website ideas, art, and creative collaborations.</p>
       
       <div class="contact-methods">
-        <div><h3>Write to me</h3><a class="text-link" href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
-        <div><h3>Have a conversation</h3><a class="text-link" href={calUrl} target="_blank" rel="noopener noreferrer">Find a time to meet →</a></div>
+        <div><h2 class="contact-label">Write to me</h2><a class="text-link" href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
+        <div><h2 class="contact-label">Have a conversation</h2><a class="text-link" href={calUrl} target="_blank" rel="noopener noreferrer">Find a time to meet →</a></div>
       </div>
     </div>
     <ArtFigure work={artwork.path} eager class="wide-art"/>
@@ -41,7 +41,7 @@ const calUrl = 'https://cal.com/danryanneff/conversation';
   .page-lead :global(.artwork-image) { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 58%; }
   .contact-methods { display:grid; gap: 1rem; margin-top: 1.7rem; }
   .contact-methods > div { border-top: 1px solid var(--line); padding-top: .85rem; }
-  .contact-methods h3 { font-size:1.25rem; }
+  .contact-methods .contact-label { font-size:1.25rem; font-weight:700; margin:0 0 .15rem; line-height:1.25; }
   .prose-flow > a.text-link {display:flex;width:fit-content;}
 </style>
 

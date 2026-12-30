@@ -1,0 +1,5 @@
+# 301s for URLs from the previous WordPress site, per AUDIT_REPORT.md.
+# Without these, old inbound links and search results hit a 404.
+/about-2/          /about/            301
+/work-with-me/     /projects/         301
+/newsletter        /projects/         301
